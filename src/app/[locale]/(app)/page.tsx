@@ -230,7 +230,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       <section className="wrap grid items-center gap-x-10 gap-y-5 pb-10 pt-4 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:pb-14 lg:pt-10">
         <HeroMedia alt={t.heroAlt} />
-        <div>
+        <div className="max-lg:-order-1">
           <h1 className="text-[2.15rem] sm:text-5xl xl:text-[3.9rem]">{t.h1}</h1>
           <p className="mt-3 max-w-xl text-lg text-ink-2 lg:mt-5 lg:text-xl">{t.lead}</p>
           <div className="mt-5 flex flex-wrap gap-3 lg:mt-7">
