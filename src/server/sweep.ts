@@ -46,7 +46,6 @@ export async function sweep() {
       for (const c of due.rows) await runRadarWave(c.id);
 
       await db.execute(sql`delete from sessions where expires_at < now()`);
-      await db.execute(sql`delete from otp_codes where created_at < now() - interval '1 day'`);
       await deleteOrphanFiles();
       return { expired: expired.rows.length, released: released.rows.length, widened: due.rows.length };
     } finally {

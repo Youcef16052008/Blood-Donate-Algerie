@@ -4,6 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { and, eq, gt, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
+import { normalizePhone } from "@/lib/phone";
 import { alerts, organizationMembers, organizations, profiles, sessions } from "@/db/schema";
 import type { Locale } from "@/lib/locale";
 import type { Viewer, ViewerLite } from "@/lib/types";
@@ -32,6 +33,14 @@ export async function createSession(userId: string) {
     expiresAt: new Date(Date.now() + MAX_AGE * 1000),
   });
   (await cookies()).set(COOKIE, token, { ...(await cookieOptions()), maxAge: MAX_AGE });
+}
+
+/** The first administrator is named by the deployment, never through the app. */
+export async function promoteConfiguredAdmin(userId: string, phone: string, role: string) {
+  const adminPhone = process.env.ADMIN_PHONE ? normalizePhone(process.env.ADMIN_PHONE) : null;
+  if (adminPhone === phone && role !== "super_admin") {
+    await db.update(profiles).set({ role: "super_admin" }).where(eq(profiles.id, userId));
+  }
 }
 
 export async function destroySession() {
@@ -83,6 +92,7 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
     role: p.role,
     bloodType: p.bloodType,
     sex: p.sex,
+    dateOfBirth: p.dateOfBirth,
     wilayaId: p.wilayaId,
     communeId: p.communeId,
     lat: p.lat,

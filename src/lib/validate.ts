@@ -35,10 +35,24 @@ export const caseInput = z.object({
   slipFileId: uuidSchema.nullish(),
 });
 
+/** Date of birth: a real past date, donors/helpers aged 16+. */
+export const dateOfBirthSchema = z.iso.date().refine(
+  (value) => {
+    const dob = new Date(`${value}T00:00:00Z`);
+    const now = new Date();
+    let age = now.getUTCFullYear() - dob.getUTCFullYear();
+    const months = now.getUTCMonth() - dob.getUTCMonth();
+    if (months < 0 || (months === 0 && now.getUTCDate() < dob.getUTCDate())) age -= 1;
+    return age >= 16 && age <= 110;
+  },
+  { message: "dob_invalid" },
+);
+
 export const profileInput = z.object({
   fullName: z.string().trim().min(2).max(80),
   bloodType: bloodTypeSchema.nullish(),
   sex: z.enum(["M", "F"]).nullish(),
+  dateOfBirth: dateOfBirthSchema.nullish(),
   wilayaId: wilayaSchema,
   communeId: z.coerce.number().int().positive().nullish(),
   givesPlatelets: z.boolean().default(false),
@@ -107,4 +121,23 @@ export const broadcastInput = z.object({
   bloodType: bloodTypeSchema.nullish(),
   wilayaId: wilayaSchema.nullish(),
   hours: z.coerce.number().int().min(1).max(168),
+});
+
+/* --------------------------- passwordless auth --------------------------- */
+
+export const CONSENT_VERSION = "2026-1";
+
+export const registerInput = z.object({
+  phone: phoneSchema,
+  firstName: z.string().trim().min(1).max(40),
+  lastName: z.string().trim().min(1).max(40),
+  dateOfBirth: dateOfBirthSchema,
+  wilayaId: wilayaSchema,
+  communeId: z.coerce.number().int().positive().nullish(),
+  consent: z.literal(true),
+});
+
+export const loginInput = z.object({
+  phone: phoneSchema,
+  dateOfBirth: z.iso.date(),
 });

@@ -24,11 +24,13 @@ The tests need demo mode (`ENABLE_DEMO_AUTH=true`, development only) and write r
 
 ## Demo mode
 
-Strictly opt-in and development-only: requires `ENABLE_DEMO_AUTH=true` and `NODE_ENV !== "production"`. It loads sample people, cases, stock and drives, prints the sign-in code on screen, and offers one-tap accounts for each role. In production `/api/auth/demo` returns `403` and SMS OTP uses `SMS_PROVIDER` (fails closed when unconfigured).
+Strictly opt-in and development-only: requires `ENABLE_DEMO_AUTH=true` and `NODE_ENV !== "production"`. It loads sample people, cases, stock and drives and offers one-tap accounts for each role. In production `/api/auth/demo` returns `403`.
+
+Sign-in is passwordless and needs no SMS provider: registration (`POST /api/auth/register`) takes first name, last name, date of birth, the wilaya/commune where the person lives now, a mobile number and consent; later sign-ins (`POST /api/auth/login`) use the phone number plus the date of birth.
 
 **Before going live** — see [`DEPLOYMENT_RUNBOOK.md`](DEPLOYMENT_RUNBOOK.md):
 
-1. Configure `DATABASE_URL` (Supavisor pooler), `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`, `ENABLE_DEMO_AUTH=false`, `ADMIN_PHONE`, `SMS_PROVIDER` and `CRON_SECRET`.
+1. Configure `DATABASE_URL` (Supavisor pooler), `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`, `ENABLE_DEMO_AUTH=false`, `ADMIN_PHONE` and `CRON_SECRET`.
 2. Run `supabase/rls_and_storage.sql` in Supabase SQL Editor.
 3. Sign in with the admin phone and remove sample data via `POST /api/admin/purge`.
 4. Configure `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` for Google sign-in.

@@ -99,6 +99,7 @@ export type Viewer = {
   role: Role;
   bloodType: BloodType | null;
   sex: "M" | "F" | null;
+  dateOfBirth: string | null;
   wilayaId: number | null;
   communeId: number | null;
   lat: number | null;

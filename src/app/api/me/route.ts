@@ -28,6 +28,7 @@ export const PUT = route(async (req) => {
       fullName: input.fullName,
       bloodType: input.bloodType ?? null,
       sex: input.sex ?? null,
+      ...(input.dateOfBirth !== undefined && { dateOfBirth: input.dateOfBirth }),
       wilayaId: input.wilayaId,
       communeId: input.communeId ?? null,
       lat: place.lat,

@@ -47,6 +47,7 @@ export default async function WelcomePage({ params, searchParams }: Props) {
           fullName: viewer.fullName,
           bloodType: viewer.bloodType,
           sex: viewer.sex,
+          dateOfBirth: viewer.dateOfBirth,
           wilayaId: viewer.wilayaId,
           communeId: viewer.communeId,
           givesPlatelets: viewer.givesPlatelets,

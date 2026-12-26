@@ -43,12 +43,20 @@ async function persona(name) {
   return p;
 }
 
+const DOB = "1995-03-04";
+
 async function newDonor({ type = "O-", sex = "M", wilaya = 31 } = {}) {
   const p = new Person();
   const phone = `05${randomInt(10_000_000, 99_999_999)}`;
-  const from = { "x-forwarded-for": `10.${randomInt(255)}.${randomInt(255)}.${randomInt(255)}` };
-  const { data } = await p.post("/api/auth/otp", { phone }, from);
-  assert.equal((await p.post("/api/auth/verify", { phone, code: data.demoCode })).status, 200);
+  const registered = await p.post("/api/auth/register", {
+    phone,
+    firstName: "متبرّع",
+    lastName: "اختبار",
+    dateOfBirth: DOB,
+    wilayaId: wilaya,
+    consent: true,
+  });
+  assert.equal(registered.status, 200, JSON.stringify(registered.data));
   const profile = { fullName: "متبرّع اختبار", bloodType: type, sex, wilayaId: wilaya, givesPlatelets: true, consent: true };
   assert.equal((await p.call("PUT", "/api/me", profile)).status, 200);
   return p;
@@ -83,10 +91,67 @@ test("the public feed never carries a phone number or a document", async () => {
 test("no account without explicit consent", async () => {
   const p = new Person();
   const phone = `06${randomInt(10_000_000, 99_999_999)}`;
-  const { data } = await p.post("/api/auth/otp", { phone }, { "x-forwarded-for": "10.9.9.9" });
-  await p.post("/api/auth/verify", { phone, code: data.demoCode });
-  assert.equal((await p.call("PUT", "/api/me", { fullName: "Test", wilayaId: 31 })).status, 400);
-  assert.equal((await p.post(`/api/cases/${openCase.id}/pledge`)).data.error, "profile_missing");
+  const refused = await p.post("/api/auth/register", {
+    phone,
+    firstName: "Test",
+    lastName: "User",
+    dateOfBirth: DOB,
+    wilayaId: 31,
+  });
+  assert.equal(refused.status, 400);
+  // Nothing was created: signing in reports there is no account yet.
+  const login = await p.post("/api/auth/login", { phone, dateOfBirth: DOB });
+  assert.equal(login.status, 404);
+  assert.equal(login.data.error, "no_account");
+});
+
+test("passwordless sign-up, then sign-in with phone + date of birth", async () => {
+  const p = new Person();
+  const phone = `07${randomInt(10_000_000, 99_999_999)}`;
+  const created = await p.post("/api/auth/register", {
+    phone,
+    firstName: "Amina",
+    lastName: "Test",
+    dateOfBirth: DOB,
+    wilayaId: 31,
+    consent: true,
+  });
+  assert.equal(created.status, 200, JSON.stringify(created.data));
+  assert.equal(created.data.onboarded, true);
+
+  // The same number cannot register twice.
+  const dupe = await new Person().post("/api/auth/register", {
+    phone,
+    firstName: "Other",
+    lastName: "Person",
+    dateOfBirth: DOB,
+    wilayaId: 31,
+    consent: true,
+  });
+  assert.equal(dupe.status, 409);
+  assert.equal(dupe.data.error, "phone_taken");
+
+  // A wrong date of birth is refused; the right one signs back in.
+  const wrong = await new Person().post("/api/auth/login", { phone, dateOfBirth: "1995-03-05" });
+  assert.equal(wrong.status, 401);
+  assert.equal(wrong.data.error, "dob_wrong");
+
+  await p.post("/api/auth/logout");
+  const back = await p.post("/api/auth/login", { phone, dateOfBirth: DOB });
+  assert.equal(back.status, 200, JSON.stringify(back.data));
+  assert.equal(back.data.onboarded, true);
+
+  // An under-age date of birth is refused at registration.
+  const young = await new Person().post("/api/auth/register", {
+    phone: `05${randomInt(10_000_000, 99_999_999)}`,
+    firstName: "Kid",
+    lastName: "Test",
+    dateOfBirth: "2020-01-01",
+    wilayaId: 31,
+    consent: true,
+  });
+  assert.equal(young.status, 400);
+  assert.equal(young.data.error, "dob_invalid");
 });
 
 test("a request replayed from the offline queue creates one case", async () => {

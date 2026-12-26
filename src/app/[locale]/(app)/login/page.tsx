@@ -6,12 +6,21 @@ import { safeNext } from "@/lib/next-path";
 import { getViewer } from "@/server/auth";
 import { googleEnabled } from "@/server/google";
 import { getSetting, isDemoMode } from "@/server/settings";
-import { smsAvailable } from "@/server/sms";
+import { listWilayas } from "@/server/stats";
 
 const copy = {
-  ar: { title: "دخول", lead: "حساب واحد للتبرّع ولطلب الدم. رقم هاتفك يكفي، بلا كلمة سر." },
-  fr: { title: "Connexion", lead: "Un seul compte pour donner et pour demander. Votre numéro suffit, sans mot de passe." },
-  en: { title: "Sign in", lead: "One account to give blood and to ask for help. Your phone number is enough — no password." },
+  ar: {
+    title: "دخول",
+    lead: "بلا كلمة سر: رقم هاتفك وتاريخ ميلادك يكفيان. جديد؟ أنشئ حسابك في دقيقة واحدة.",
+  },
+  fr: {
+    title: "Connexion",
+    lead: "Sans mot de passe : votre numéro et votre date de naissance suffisent. Nouveau ? Créez votre compte en une minute.",
+  },
+  en: {
+    title: "Sign in",
+    lead: "No password: your phone number and date of birth are enough. New here? Create your account in a minute.",
+  },
 };
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -35,8 +44,8 @@ export default async function LoginPage({ params, searchParams }: Props) {
         next={safe}
         demo={isDemoMode() && !removed}
         google={googleEnabled()}
-        sms={smsAvailable()}
         failed={error === "google"}
+        wilayas={await listWilayas()}
       />
     </div>
   );
