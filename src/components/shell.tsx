@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, CalendarHeart, CloudOff, Droplets, Hospital, Plus, Settings, UserRound } from "lucide-react";
+import { Bell, CalendarHeart, CloudOff, Droplets, Hospital, Plus, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
@@ -20,7 +20,6 @@ const copy = {
     clubs: "النوادي",
     post: "انشر حالة",
     me: "حسابي",
-    settings: "الإعدادات",
     desk: "منصة العمل",
     admin: "الإدارة",
     alerts: "التنبيهات",
@@ -44,7 +43,6 @@ const copy = {
     clubs: "Clubs",
     post: "Demander du sang",
     me: "Mon compte",
-    settings: "Paramètres",
     desk: "Espace équipe",
     admin: "Administration",
     alerts: "Alertes",
@@ -68,7 +66,6 @@ const copy = {
     clubs: "Clubs",
     post: "Post urgent need",
     me: "My account",
-    settings: "Settings",
     desk: "Team desk",
     admin: "Admin",
     alerts: "Alerts",
@@ -210,16 +207,6 @@ export function Header() {
                   {unread > 99 ? "99+" : unread}
                 </span>
               )}
-            </Link>
-            <Link
-              href={`/${locale}/settings`}
-              className="btn btn-line btn-sm shrink-0"
-              aria-label={t.settings}
-              title={t.settings}
-              aria-current={path === "/settings" ? "page" : undefined}
-            >
-              <Settings className="size-[18px]" aria-hidden="true" />
-              <span className="max-[1700px]:hidden">{t.settings}</span>
             </Link>
           </>
         ) : (

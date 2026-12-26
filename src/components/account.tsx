@@ -68,8 +68,17 @@ export function Account({ me, current, cases, drives }: { me: Viewer; current: C
   return (
     <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[23rem_minmax(0,1fr)]">
       <div className="grid content-start gap-8">
-        <section className="rounded-3xl bg-rose p-6">
-          <div className="flex items-center gap-5">
+        <section className="relative rounded-3xl bg-rose p-6">
+          <Link
+            href={`/${locale}/settings`}
+            aria-label={t.settings}
+            title={t.settings}
+            className="absolute end-4 top-4 inline-flex items-center gap-1.5 rounded-xl bg-white px-2.5 py-2 text-sm font-semibold text-ink-2 shadow-sm transition-colors hover:bg-mint hover:text-ink"
+          >
+            <Settings className="size-5 shrink-0" aria-hidden="true" />
+            <span className="max-sm:hidden">{t.settings}</span>
+          </Link>
+          <div className="flex items-center gap-5 pe-16 sm:pe-36">
             {me.bloodType ? <TypeMark type={me.bloodType} width={78} /> : <Bag fill={0} width={78} />}
             <div className="min-w-0">
               <h1 className="text-2xl" dir="auto">
@@ -109,24 +118,18 @@ export function Account({ me, current, cases, drives }: { me: Viewer; current: C
             </div>
           )}
         </section>
-        <div className="grid gap-2.5">
-          <Link href={`/${locale}/settings`} className="btn btn-line">
-            <Settings className="size-5" aria-hidden="true" />
-            {t.settings}
-          </Link>
-          {viewer?.hasDesk && (
-            <div className="grid gap-2.5 sm:hidden">
-              <Link href={`/${locale}/desk`} className="btn btn-teal">
-                {t.desk}
+        {viewer?.hasDesk && (
+          <div className="grid gap-2.5 sm:hidden">
+            <Link href={`/${locale}/desk`} className="btn btn-teal">
+              {t.desk}
+            </Link>
+            {me.role === "super_admin" && (
+              <Link href={`/${locale}/admin`} className="btn btn-soft">
+                {t.admin}
               </Link>
-              {me.role === "super_admin" && (
-                <Link href={`/${locale}/admin`} className="btn btn-soft">
-                  {t.admin}
-                </Link>
-              )}
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="grid content-start gap-12">
