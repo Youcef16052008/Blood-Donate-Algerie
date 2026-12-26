@@ -212,11 +212,11 @@ export function Header() {
               )}
             </Link>
             <Link
-              href={`/${locale}/me`}
+              href={`/${locale}/settings`}
               className="btn btn-line btn-sm shrink-0"
               aria-label={t.settings}
               title={t.settings}
-              aria-current={path === "/me" ? "page" : undefined}
+              aria-current={path === "/settings" ? "page" : undefined}
             >
               <Settings className="size-[18px]" aria-hidden="true" />
               <span className="max-[1700px]:hidden">{t.settings}</span>

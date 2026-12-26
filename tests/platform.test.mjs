@@ -408,3 +408,24 @@ test("a club gets its powers on approval and loses them on revocation", async ()
   await admin.post(`/api/admin/orgs/${id}`, { decision: "suspended" });
   assert.equal((await publish()).status, 403);
 });
+
+test("settings have their own page, separate from the account page", async () => {
+  // Anonymous visitors are sent to sign in, like for /me.
+  const anon = await new Person().get("/fr/settings");
+  assert.ok([200, 307].includes(anon.status), `settings for anon: ${anon.status}`);
+  const where = `${anon.headers.get("location") ?? ""} ${typeof anon.data === "string" ? anon.data : ""}`;
+  assert.match(where, /\/fr\/login\?next=(%2Ffr%2Fsettings|\/fr\/settings)/);
+
+  const settings = await donor.get("/fr/settings");
+  assert.equal(settings.status, 200, JSON.stringify(settings.data).slice(0, 200));
+  // The settings buttons live here now…
+  assert.match(settings.data, /Paramètres/);
+  assert.match(settings.data, /Télécharger mes données/);
+  assert.match(settings.data, /Déconnexion/);
+
+  // …and the account page no longer carries them, but links to Settings.
+  const me = await donor.get("/fr/me");
+  assert.equal(me.status, 200);
+  assert.doesNotMatch(me.data, /Télécharger mes données/);
+  assert.match(me.data, /\/fr\/settings/);
+});

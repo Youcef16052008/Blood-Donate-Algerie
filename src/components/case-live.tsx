@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, FileText, Flag, HandHeart, MapPin, MessageCircle, Navigation, Phone, RefreshCw, ShieldCheck, ShieldX } from "lucide-react";
+import { Check, FileText, Flag, HandHeart, MapPin, MessageCircle, MessageSquare, Navigation, Phone, RefreshCw, ShieldCheck, ShieldX } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { common } from "@/i18n/common";
@@ -42,6 +42,10 @@ const copy = {
     doneTitle: "اكتمل تبرّعك. شكرًا لك.",
     doneBody: "كيسك وصل. نوقف تنبيهاتك إلى أن يصبح جسمك جاهزًا من جديد.",
     call: "اتصل بالعائلة",
+    callShort: "اتصال",
+    whatsapp: "واتساب",
+    sms: "SMS",
+    reachText: "السلام عليكم، أنا متبرّع في الطريق إليكم بخصوص الحالة المنشورة على حياة DZ.",
     message: "رسالة داخل التطبيق",
     arrive: "وصلت إلى المركز",
     drop: "لم أعد أستطيع الذهاب",
@@ -109,6 +113,10 @@ const copy = {
     doneTitle: "Votre don est fait. Merci.",
     doneBody: "Votre poche est arrivée. Vos alertes sont en pause le temps que votre corps récupère.",
     call: "Appeler la famille",
+    callShort: "Appeler",
+    whatsapp: "WhatsApp",
+    sms: "SMS",
+    reachText: "Bonjour, je suis le donneur en route pour votre cas publié sur HayatDZ.",
     message: "Message dans l'app",
     arrive: "Je suis au centre",
     drop: "Je ne peux plus venir",
@@ -179,6 +187,10 @@ const copy = {
     doneTitle: "Your donation is done. Thank you.",
     doneBody: "Your bag has arrived. Your alerts are paused while your body recovers.",
     call: "Call the family",
+    callShort: "Call",
+    whatsapp: "WhatsApp",
+    sms: "SMS",
+    reachText: "Hello, I'm the donor on my way for your HayatDZ case.",
     message: "Message in the app",
     arrive: "I'm at the centre",
     drop: "I can no longer come",
@@ -394,12 +406,32 @@ export function CaseLive({ initial }: { initial: CaseContext }) {
         <span className="text-sm text-ink-2">{t.demoPhone}</span>
       </p>
     ) : (
-      <a href={`tel:${phone.phone}`} className="btn btn-teal">
-        <Phone className="size-5" />
-        <bdi dir="ltr" className="num text-lg">
-          {showPhone(phone.phone)}
-        </bdi>
-      </a>
+      <div className="grid gap-2.5">
+        <p className="rounded-xl bg-white px-4 py-2 text-center">
+          <bdi dir="ltr" className="num text-xl font-bold">
+            {showPhone(phone.phone)}
+          </bdi>
+        </p>
+        <div className="grid grid-cols-3 gap-2.5">
+          <a href={`tel:${phone.phone}`} className="btn btn-teal px-2">
+            <Phone className="size-5 shrink-0" />
+            {t.callShort}
+          </a>
+          <a
+            href={`https://wa.me/${phone.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t.reachText)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="btn bg-[#25D366] px-2 text-white hover:bg-[#1eb856]"
+          >
+            <MessageCircle className="size-5 shrink-0" />
+            {t.whatsapp}
+          </a>
+          <a href={`sms:${phone.phone}?&body=${encodeURIComponent(t.reachText)}`} className="btn bg-white px-2 text-teal hover:bg-mint-2">
+            <MessageSquare className="size-5 shrink-0" />
+            {t.sms}
+          </a>
+        </div>
+      </div>
     )
   ) : (
     <button type="button" className="btn btn-teal" onClick={() => void call()} disabled={busy === "contact"}>
