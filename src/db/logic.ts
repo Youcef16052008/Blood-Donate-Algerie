@@ -11,6 +11,8 @@ alter table case_pledges add column if not exists idempotency_key uuid unique de
 alter table drive_registrations add column if not exists idempotency_key uuid unique default gen_random_uuid();
 alter table private_files add column if not exists storage_key text;
 alter table private_files alter column bytes drop not null;
+alter table profiles add column if not exists date_of_birth date;
+drop table if exists otp_codes;
 
 create or replace function hz_distance_km(lat1 double precision, lng1 double precision, lat2 double precision, lng2 double precision)
 returns double precision language sql immutable parallel safe as $$

@@ -1,28 +1,38 @@
 "use client";
 
 import { Building2, HeartHandshake, Hospital, Shield, Users } from "lucide-react";
-import { useState } from "react";
-import { errorText } from "@/i18n/common";
-import { api } from "@/lib/offline";
-import { normalizePhone, showPhone } from "@/lib/phone";
+import { useEffect, useState } from "react";
+import { common } from "@/i18n/common";
+import { pick } from "@/lib/locale";
+import { api, codeOf, RequestError } from "@/lib/offline";
+import { normalizePhone } from "@/lib/phone";
+import type { WilayaView } from "@/lib/types";
 import { useApp } from "./providers";
-import { Field, Spinner } from "./ui";
+import { Field, Spinner, WilayaSelect } from "./ui";
 
 const copy = {
   ar: {
+    signIn: "تسجيل الدخول",
+    create: "إنشاء حساب",
     phone: "رقم هاتفك",
-    hint: "نرسل إليك رمزًا من ستة أرقام. لا يظهر رقمك لأي عائلة أو متبرّع.",
-    send: "أرسل الرمز",
-    code: "الرمز",
-    sentTo: "أرسلنا الرمز إلى",
+    phoneHint: "05 أو 06 أو 07. لا يظهر رقمك لأي عائلة أو متبرّع.",
+    dob: "تاريخ ميلادك",
+    dobHint: "هو مفتاح دخولك مع رقم هاتفك. لا أحد يراه، ولا نستعمله إلا للتحقق منك.",
     enter: "دخول",
-    change: "غيّر الرقم",
-    again: "أرسل رمزًا جديدًا",
+    firstName: "الاسم الأول",
+    lastName: "اسم العائلة",
+    livingNow: "أين تعيش الآن؟",
+    commune: "البلدية",
+    anyCommune: "اختر البلدية (اختياري)",
+    consent:
+      "أوافق على حفظ معلوماتي (زمرة دمي ومواعيد تبرّعي) لاستعمالها في التنبيهات فقط. يمكنني تنزيل بياناتي أو حذفها في أي وقت، وفق القانون 18-07.",
+    makeAccount: "إنشاء حسابي والدخول",
+    newHere: "جديد هنا؟ أنشئ حسابك",
+    haveAccount: "عندي حساب بالفعل",
+    noAccountYet: "لا يوجد حساب بهذا الرقم بعد. أكمل إنشاء حسابك:",
+    accountExists: "هذا الرقم لديه حساب بالفعل. سجّل الدخول بتاريخ ميلادك:",
     google: "المتابعة بحساب Google",
-    googleFailed: "تعذّر الدخول بحساب Google. أعد المحاولة أو استعمل رقم هاتفك.",
-    smsOff: "الدخول بالرسائل القصيرة غير مفعّل حاليًا. استعمل حساب Google للمتابعة بأمان.",
-    noAuth: "خدمة الدخول غير مهيّأة حاليًا. يرجى المحاولة لاحقًا.",
-    demoCode: "النسخة التجريبية لا ترسل رسائل قصيرة. رمزك هو",
+    googleFailed: "تعذّر الدخول بحساب Google. أعد المحاولة أو استعمل رقم هاتفك وتاريخ ميلادك.",
     demoTitle: "حسابات جاهزة للتجربة",
     demoBody: "ادخل بلمسة واحدة لترى المنصة كما يراها كل دور.",
     personas: {
@@ -34,19 +44,27 @@ const copy = {
     },
   },
   fr: {
+    signIn: "Se connecter",
+    create: "Créer un compte",
     phone: "Votre numéro",
-    hint: "Nous vous envoyons un code à six chiffres. Ni les familles ni les donneurs ne voient votre numéro.",
-    send: "Envoyer le code",
-    code: "Code",
-    sentTo: "Code envoyé au",
+    phoneHint: "05, 06 ou 07. Ni les familles ni les donneurs ne voient votre numéro.",
+    dob: "Votre date de naissance",
+    dobHint: "Avec votre numéro, c'est votre clé de connexion. Personne ne la voit, elle sert uniquement à vous reconnaître.",
     enter: "Se connecter",
-    change: "Changer de numéro",
-    again: "Envoyer un nouveau code",
+    firstName: "Prénom",
+    lastName: "Nom",
+    livingNow: "Où habitez-vous maintenant ?",
+    commune: "Commune",
+    anyCommune: "Choisissez la commune (optionnel)",
+    consent:
+      "J'accepte que mes informations (groupe sanguin, dates de don) soient conservées uniquement pour les alertes. Je peux télécharger ou supprimer mes données à tout moment, conformément à la loi 18-07.",
+    makeAccount: "Créer mon compte et entrer",
+    newHere: "Nouveau ici ? Créez votre compte",
+    haveAccount: "J'ai déjà un compte",
+    noAccountYet: "Aucun compte pour ce numéro. Terminez de créer le vôtre :",
+    accountExists: "Ce numéro a déjà un compte. Connectez-vous avec votre date de naissance :",
     google: "Continuer avec Google",
-    googleFailed: "La connexion Google n'a pas abouti. Réessayez ou utilisez votre numéro.",
-    smsOff: "La connexion par SMS n'est pas encore activée. Utilisez Google pour continuer en toute sécurité.",
-    noAuth: "La connexion n'est pas configurée pour le moment. Veuillez réessayer plus tard.",
-    demoCode: "La démonstration n'envoie pas de SMS. Votre code est",
+    googleFailed: "La connexion Google n'a pas abouti. Réessayez ou utilisez votre numéro et votre date de naissance.",
     demoTitle: "Comptes prêts à essayer",
     demoBody: "Entrez d'un geste et voyez la plateforme comme chaque rôle la voit.",
     personas: {
@@ -58,19 +76,27 @@ const copy = {
     },
   },
   en: {
+    signIn: "Sign in",
+    create: "Create account",
     phone: "Your phone number",
-    hint: "We'll send you a six-digit code. Neither families nor donors see your number.",
-    send: "Send code",
-    code: "Code",
-    sentTo: "Code sent to",
+    phoneHint: "05, 06 or 07. Neither families nor donors ever see your number.",
+    dob: "Your date of birth",
+    dobHint: "With your number, it is your sign-in key. Nobody sees it; we only use it to recognize you.",
     enter: "Sign in",
-    change: "Change number",
-    again: "Send a new code",
+    firstName: "First name",
+    lastName: "Last name",
+    livingNow: "Where do you live now?",
+    commune: "Commune",
+    anyCommune: "Choose your commune (optional)",
+    consent:
+      "I agree to my information (blood type, donation dates) being kept only for alerts. I can download or delete my data at any time, under Law 18-07.",
+    makeAccount: "Create my account and enter",
+    newHere: "New here? Create your account",
+    haveAccount: "I already have an account",
+    noAccountYet: "No account with this number yet. Finish creating yours:",
+    accountExists: "This number already has an account. Sign in with your date of birth:",
     google: "Continue with Google",
-    googleFailed: "Google sign-in didn't work. Try again or use your phone number.",
-    smsOff: "SMS sign-in isn't active yet. Use Google to continue safely.",
-    noAuth: "Sign-in isn't configured right now. Please try again later.",
-    demoCode: "This demo doesn't send SMS. Your code is",
+    googleFailed: "Google sign-in didn't work. Try again or use your phone number and date of birth.",
     demoTitle: "Ready-to-try accounts",
     demoBody: "Sign in with one tap and see the platform as each role sees it.",
     personas: {
@@ -108,15 +134,32 @@ function GoogleMark() {
   );
 }
 
-export function Login({ next, demo, google, sms, failed }: { next: string | null; demo: boolean; google: boolean; sms: boolean; failed: boolean }) {
+export function Login({
+  next,
+  demo,
+  google,
+  failed,
+  wilayas,
+}: {
+  next: string | null;
+  demo: boolean;
+  google: boolean;
+  failed: boolean;
+  wilayas: WilayaView[];
+}) {
   const { locale, fail } = useApp();
   const t = copy[locale];
+  const [mode, setMode] = useState<"login" | "register">("login");
   const [phone, setPhone] = useState("");
-  const [step, setStep] = useState<"phone" | "code">("phone");
-  const [code, setCode] = useState("");
-  const [demoCode, setDemoCode] = useState<string | null>(null);
+  const [dateOfBirth, setDateOfBirth] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [wilayaId, setWilayaId] = useState<number | null>(null);
+  const [communeId, setCommuneId] = useState<number | null>(null);
+  const [communes, setCommunes] = useState<{ id: number; ar: string; fr: string }[]>([]);
+  const [consent, setConsent] = useState(false);
+  const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
-  const [error, setError] = useState("");
 
   // A full navigation, so every cached page is rebuilt for the new account.
   const enter = (path: string) => {
@@ -124,29 +167,52 @@ export function Login({ next, demo, google, sms, failed }: { next: string | null
     window.location.assign(path);
   };
 
-  async function requestCode() {
-    if (!normalizePhone(phone)) return setError(errorText(locale, "phone_invalid"));
-    setError("");
-    setBusy("send");
+  useEffect(() => {
+    if (!wilayaId) return;
+    let live = true;
+    api<{ communes: { id: number; ar: string; fr: string }[] }>(`/api/communes?wilaya=${wilayaId}`)
+      .then((r) => live && setCommunes(r.communes))
+      .catch(() => live && setCommunes([]));
+    return () => {
+      live = false;
+    };
+  }, [wilayaId]);
+
+  async function signIn(e: React.FormEvent) {
+    e.preventDefault();
+    if (!normalizePhone(phone)) return fail(new RequestError("phone_invalid", 400));
+    setBusy("login");
+    setNotice("");
     try {
-      const r = await api<{ demoCode?: string }>("/api/auth/otp", { body: { phone } });
-      setDemoCode(r.demoCode ?? null);
-      setCode("");
-      setStep("code");
-    } catch (e) {
-      fail(e);
-    } finally {
+      const r = await api<{ onboarded: boolean }>("/api/auth/login", { body: { phone, dateOfBirth } });
+      enter(r.onboarded ? (next ?? `/${locale}/me`) : `/${locale}/welcome${next ? `?next=${encodeURIComponent(next)}` : ""}`);
+    } catch (error) {
+      if (codeOf(error) === "no_account") {
+        setMode("register");
+        setNotice(t.noAccountYet);
+      } else {
+        fail(error);
+      }
       setBusy(null);
     }
   }
 
-  async function verify() {
-    setBusy("verify");
+  async function register(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy("register");
+    setNotice("");
     try {
-      const r = await api<{ onboarded: boolean }>("/api/auth/verify", { body: { phone, code } });
-      enter(r.onboarded ? (next ?? `/${locale}/me`) : `/${locale}/welcome${next ? `?next=${encodeURIComponent(next)}` : ""}`);
-    } catch (e) {
-      fail(e);
+      await api("/api/auth/register", {
+        body: { phone, firstName, lastName, dateOfBirth, wilayaId, communeId, consent: consent || undefined },
+      });
+      enter(next ?? `/${locale}/me`);
+    } catch (error) {
+      if (codeOf(error) === "phone_taken") {
+        setMode("login");
+        setNotice(t.accountExists);
+      } else {
+        fail(error);
+      }
       setBusy(null);
     }
   }
@@ -163,102 +229,201 @@ export function Login({ next, demo, google, sms, failed }: { next: string | null
     }
   }
 
-  const otpUnavailable = !sms;
+  const phoneField = (
+    <Field label={t.phone} hint={t.phoneHint}>
+      {(id) => (
+        <input
+          id={id}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          dir="ltr"
+          autoFocus
+          required
+          className="control num !min-h-14 text-xl rtl:text-end"
+          placeholder="0550 12 34 56"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+        />
+      )}
+    </Field>
+  );
+
+  const dobField = (
+    <Field label={t.dob} hint={mode === "login" ? t.dobHint : undefined}>
+      {(id) => (
+        <input
+          id={id}
+          type="date"
+          autoComplete="bday"
+          required
+          className="control num !min-h-14 text-xl"
+          value={dateOfBirth}
+          onChange={(e) => setDateOfBirth(e.target.value)}
+        />
+      )}
+    </Field>
+  );
+
   return (
     <div className="grid gap-x-20 gap-y-14 lg:grid-cols-2">
-      <form
-        className="grid max-w-md content-start gap-5"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void (step === "phone" ? requestCode() : verify());
-        }}
-      >
-        {step === "phone" ? (
+      <form className="grid max-w-md content-start gap-5" onSubmit={(e) => void (mode === "login" ? signIn(e) : register(e))}>
+        {google && (
+          <a
+            href={`/api/auth/google?l=${locale}${next ? `&next=${encodeURIComponent(next)}` : ""}`}
+            target="_top"
+            className="btn btn-line btn-lg"
+          >
+            <GoogleMark />
+            {t.google}
+          </a>
+        )}
+        {failed && <p className="font-medium text-crimson-deep">{t.googleFailed}</p>}
+        {notice && <p className="rounded-2xl bg-mint px-5 py-4 text-sm text-ink-2">{notice}</p>}
+
+        <div className="flex gap-2" role="tablist" aria-label={t.signIn}>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "login"}
+            className={`btn ${mode === "login" ? "btn-primary" : "btn-line"} flex-1`}
+            onClick={() => {
+              setMode("login");
+              setNotice("");
+            }}
+          >
+            {t.signIn}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "register"}
+            className={`btn ${mode === "register" ? "btn-primary" : "btn-line"} flex-1`}
+            onClick={() => {
+              setMode("register");
+              setNotice("");
+            }}
+          >
+            {t.create}
+          </button>
+        </div>
+
+        {mode === "login" ? (
           <>
-            {google && (
-              <a
-                href={`/api/auth/google?l=${locale}${next ? `&next=${encodeURIComponent(next)}` : ""}`}
-                target="_top"
-                className={`btn btn-lg ${otpUnavailable ? "btn-primary" : "btn-line"}`}
-              >
-                <GoogleMark />
-                {t.google}
-              </a>
-            )}
-            {failed && <p className="font-medium text-crimson-deep">{t.googleFailed}</p>}
-            {otpUnavailable ? (
-              <p className="rounded-2xl bg-mint px-5 py-4 text-sm text-ink-2">
-                {google ? t.smsOff : t.noAuth}
-              </p>
-            ) : (
-              <>
-                <Field label={t.phone} hint={t.hint} error={error}>
-                  {(id) => (
-                    <input
-                      id={id}
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      dir="ltr"
-                      autoFocus={!google}
-                      className="control num !min-h-14 text-xl rtl:text-end"
-                      placeholder="0550 12 34 56"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                    />
-                  )}
-                </Field>
-                <button type="submit" className="btn btn-primary btn-lg" disabled={busy === "send"}>
-                  {busy === "send" && <Spinner />}
-                  {t.send}
-                </button>
-              </>
-            )}
+            {phoneField}
+            {dobField}
+            <button type="submit" className="btn btn-primary btn-lg" disabled={busy !== null}>
+              {busy === "login" && <Spinner />}
+              {t.enter}
+            </button>
+            <button
+              type="button"
+              className="link justify-self-start py-1"
+              onClick={() => {
+                setMode("register");
+                setNotice("");
+              }}
+            >
+              {t.newHere}
+            </button>
           </>
         ) : (
           <>
-            <p>
-              {t.sentTo}{" "}
-              <bdi dir="ltr" className="num font-bold">
-                {showPhone(normalizePhone(phone)!)}
-              </bdi>
-            </p>
-            {demoCode && (
-              <p className="rounded-2xl bg-honey-soft px-5 py-4 text-honey-ink">
-                {t.demoCode}{" "}
-                <bdi dir="ltr" className="num text-xl font-bold tracking-widest">
-                  {demoCode}
-                </bdi>
-              </p>
-            )}
-            <Field label={t.code}>
-              {(id) => (
-                <input
-                  id={id}
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  pattern="\d{6}"
-                  maxLength={6}
-                  dir="ltr"
-                  autoFocus
-                  className="control num !min-h-14 text-center text-2xl font-bold tracking-[0.4em]"
-                  value={code}
-                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                />
-              )}
-            </Field>
-            <button type="submit" className="btn btn-primary btn-lg" disabled={busy === "verify" || code.length !== 6}>
-              {busy === "verify" && <Spinner />}
-              {t.enter}
-            </button>
-            <div className="flex flex-wrap gap-x-6">
-              <button type="button" className="link py-2" onClick={() => setStep("phone")}>
-                {t.change}
-              </button>
-              <button type="button" className="link py-2" onClick={() => void requestCode()} disabled={busy === "send"}>
-                {t.again}
-              </button>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field label={t.firstName}>
+                {(id) => (
+                  <input
+                    id={id}
+                    className="control !min-h-14 text-lg"
+                    required
+                    minLength={1}
+                    maxLength={40}
+                    autoComplete="given-name"
+                    autoFocus
+                    dir="auto"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                  />
+                )}
+              </Field>
+              <Field label={t.lastName}>
+                {(id) => (
+                  <input
+                    id={id}
+                    className="control !min-h-14 text-lg"
+                    required
+                    minLength={1}
+                    maxLength={40}
+                    autoComplete="family-name"
+                    dir="auto"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                  />
+                )}
+              </Field>
             </div>
+            {dobField}
+            <p className="-mb-3 font-semibold">{t.livingNow}</p>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field label={common[locale].wilaya}>
+                {(id) => (
+                  <WilayaSelect
+                    id={id}
+                    wilayas={wilayas}
+                    all={common[locale].chooseWilaya}
+                    required
+                    value={wilayaId ?? ""}
+                    onChange={(e) => {
+                      setWilayaId(Number(e.target.value) || null);
+                      setCommuneId(null);
+                    }}
+                  />
+                )}
+              </Field>
+              <Field label={t.commune}>
+                {(id) => (
+                  <select
+                    id={id}
+                    className="control"
+                    value={communeId ?? ""}
+                    disabled={!communes.length}
+                    onChange={(e) => setCommuneId(Number(e.target.value) || null)}
+                  >
+                    <option value="">{t.anyCommune}</option>
+                    {communes.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {pick(locale, c.ar, c.fr)}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Field>
+            </div>
+            {phoneField}
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-mint p-5">
+              <input
+                type="checkbox"
+                required
+                className="mt-1.5 size-5 shrink-0 accent-teal"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+              />
+              <span>{t.consent}</span>
+            </label>
+            <button type="submit" className="btn btn-primary btn-lg" disabled={busy !== null}>
+              {busy === "register" && <Spinner />}
+              {t.makeAccount}
+            </button>
+            <button
+              type="button"
+              className="link justify-self-start py-1"
+              onClick={() => {
+                setMode("login");
+                setNotice("");
+              }}
+            >
+              {t.haveAccount}
+            </button>
           </>
         )}
       </form>

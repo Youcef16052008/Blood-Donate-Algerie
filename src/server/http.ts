@@ -53,7 +53,7 @@ export function route<C>(handler: (req: NextRequest, ctx: C) => Promise<Response
       }
       if (error instanceof ZodError) {
         const issue = error.issues[0];
-        const known = ["phone_invalid", "drive_dates"].includes(issue?.message ?? "");
+        const known = ["phone_invalid", "drive_dates", "dob_invalid"].includes(issue?.message ?? "");
         return Response.json({ error: known ? issue.message : "invalid", field: issue?.path.join(".") }, { status: 400 });
       }
       const code = databaseCode(error);

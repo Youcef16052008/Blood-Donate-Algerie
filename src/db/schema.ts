@@ -4,6 +4,7 @@ import {
   boolean,
   check,
   customType,
+  date,
   doublePrecision,
   index,
   integer,
@@ -97,6 +98,7 @@ export const profiles = pgTable(
     role: appRoleEnum("role").notNull().default("citizen"),
     bloodType: bloodTypeEnum("blood_type"),
     sex: sexEnum("sex"),
+    dateOfBirth: date("date_of_birth"),
     wilayaId: smallint("wilaya_id").references(() => wilayas.id),
     communeId: integer("commune_id").references(() => communes.id),
     lat: doublePrecision("lat"),
@@ -116,21 +118,6 @@ export const profiles = pgTable(
     index("idx_profiles_matching").on(t.wilayaId, t.bloodType, t.isDonorActive, t.nextEligibleAt),
     index("idx_profiles_geo").on(t.lat, t.lng),
   ],
-);
-
-export const otpCodes = pgTable(
-  "otp_codes",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    phone: text("phone").notNull(),
-    codeHash: text("code_hash").notNull(),
-    ipHash: text("ip_hash"),
-    attempts: smallint("attempts").notNull().default(0),
-    expiresAt: ts("expires_at").notNull(),
-    consumedAt: ts("consumed_at"),
-    createdAt: ts("created_at").notNull().defaultNow(),
-  },
-  (t) => [index("idx_otp_phone").on(t.phone, t.createdAt), index("idx_otp_ip").on(t.ipHash, t.createdAt)],
 );
 
 export const sessions = pgTable(

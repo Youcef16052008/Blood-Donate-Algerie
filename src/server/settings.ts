@@ -6,8 +6,8 @@ import { appSettings } from "@/db/schema";
 import { seasonOf, type Season } from "@/lib/season";
 
 /**
- * Demo mode is strictly opt-in and never allowed in production: sample data,
- * on-screen OTP previews and one-tap sample accounts require both
+ * Demo mode is strictly opt-in and never allowed in production: sample data
+ * and one-tap sample accounts require both
  * ENABLE_DEMO_AUTH=true and NODE_ENV !== "production".
  */
 export const isDemoMode = () => process.env.ENABLE_DEMO_AUTH === "true" && process.env.NODE_ENV !== "production";

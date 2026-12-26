@@ -6,13 +6,13 @@
 2. **Database**: copy the **Transaction Pooler** connection string (port `6543`, `sslmode=require`) into `DATABASE_URL`.
 3. **Storage**: run [`supabase/rls_and_storage.sql`](supabase/rls_and_storage.sql) in the SQL Editor. It creates the private `private-medical-docs` bucket (5 MB, JPEG/PNG/WebP/PDF) and fail-closed RLS policies. Copy Project URL + **Service Role Key** into `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Never expose the service-role key to the browser.
 4. **Schema & reference data**: on first request, `src/instrumentation.ts` calls `ensureDatabase()` which applies `drizzle/0000_init.sql`, idempotent PostgreSQL logic (`src/db/logic.ts`), the 69 wilayas, 1,541 communes, and the 149-centre directory under an advisory lock. Build-time (`NEXT_PHASE=phase-production-build`) is skipped, so no credentials are needed at build time.
-5. **First super admin**: set `ADMIN_PHONE` to the director's Algerian number. That account receives `super_admin` on its first OTP sign-in.
+5. **First super admin**: set `ADMIN_PHONE` to the director's Algerian number. That account receives `super_admin` when it registers or signs in.
 
 ## 2. Authentication & notifications
 
 - **Google OAuth**: create OAuth 2.0 credentials in Google Cloud Console with authorized redirect URI `https://<APP_URL>/api/auth/google/callback`; set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
-- **SMS OTP**: set `SMS_PROVIDER=custom_dz` with `SMS_WEBHOOK_URL` + `SMS_WEBHOOK_TOKEN` for an Algerian SMS gateway (or `twilio` with `TWILIO_*`). If left as `mock`, OTP fails closed in production with `sms_unavailable` and the login screen directs users to Google sign-in.
-- **Demo lockout**: `ENABLE_DEMO_AUTH` must be unset or `false` in production. `/api/auth/demo` returns `403` and demo personas/OTP previews are never shown.
+- **Passwordless phone sign-in**: no SMS provider is required. Registration collects first name, last name, date of birth, current wilaya/commune, mobile number and consent (`POST /api/auth/register`); sign-in is the phone number plus the date of birth (`POST /api/auth/login`).
+- **Demo lockout**: `ENABLE_DEMO_AUTH` must be unset or `false` in production. `/api/auth/demo` returns `403` and demo personas are never shown.
 - **Web Push**: set `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (or leave blank to generate once into `app_settings`).
 - **Cron**: set `CRON_SECRET` to a long random value. `vercel.json` calls `/api/cron/sweep` hourly with `Authorization: Bearer <CRON_SECRET>`.
 

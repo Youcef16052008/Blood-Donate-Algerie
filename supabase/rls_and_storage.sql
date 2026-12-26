@@ -37,7 +37,7 @@ do $$
 declare t text;
 begin
   foreach t in array array[
-    'wilayas', 'communes', 'profiles', 'otp_codes', 'sessions', 'private_files',
+    'wilayas', 'communes', 'profiles', 'sessions', 'private_files',
     'organizations', 'organization_members', 'urgent_cases', 'case_pledges',
     'case_messages', 'case_reports', 'blood_drives', 'drive_registrations',
     'hospital_blood_stocks', 'alerts', 'push_subscriptions', 'broadcasts',
@@ -49,7 +49,7 @@ end $$;
 
 -- 3. Fail-closed grants for the anon / authenticated roles -------------------
 revoke all on public.urgent_cases, public.private_files, public.profiles,
-  public.otp_codes, public.sessions, public.case_pledges, public.case_messages,
+  public.sessions, public.case_pledges, public.case_messages,
   public.case_reports, public.drive_registrations, public.push_subscriptions,
   public.audit_logs, public.app_settings, public.alerts,
   public.organization_members, public.hospital_blood_stocks

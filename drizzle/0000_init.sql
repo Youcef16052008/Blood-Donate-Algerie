@@ -170,17 +170,6 @@ CREATE TABLE "organizations" (
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
-CREATE TABLE "otp_codes" (
-	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
-	"phone" text NOT NULL,
-	"code_hash" text NOT NULL,
-	"ip_hash" text,
-	"attempts" smallint DEFAULT 0 NOT NULL,
-	"expires_at" timestamp with time zone NOT NULL,
-	"consumed_at" timestamp with time zone,
-	"created_at" timestamp with time zone DEFAULT now() NOT NULL
-);
---> statement-breakpoint
 CREATE TABLE "private_files" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"owner_id" uuid,
@@ -200,6 +189,7 @@ CREATE TABLE "profiles" (
 	"role" "app_role_enum" DEFAULT 'citizen' NOT NULL,
 	"blood_type" "blood_type_enum",
 	"sex" "sex_enum",
+	"date_of_birth" date,
 	"wilaya_id" smallint,
 	"commune_id" integer,
 	"lat" double precision,
@@ -336,8 +326,6 @@ CREATE INDEX "idx_registrations_donor" ON "drive_registrations" USING btree ("do
 CREATE INDEX "idx_members_user" ON "organization_members" USING btree ("user_id");--> statement-breakpoint
 CREATE INDEX "idx_orgs_wilaya_type" ON "organizations" USING btree ("wilaya_id","org_type","verification_status");--> statement-breakpoint
 CREATE INDEX "idx_orgs_status" ON "organizations" USING btree ("verification_status","source");--> statement-breakpoint
-CREATE INDEX "idx_otp_phone" ON "otp_codes" USING btree ("phone","created_at");--> statement-breakpoint
-CREATE INDEX "idx_otp_ip" ON "otp_codes" USING btree ("ip_hash","created_at");--> statement-breakpoint
 CREATE INDEX "idx_profiles_matching" ON "profiles" USING btree ("wilaya_id","blood_type","is_donor_active","next_eligible_at");--> statement-breakpoint
 CREATE INDEX "idx_profiles_geo" ON "profiles" USING btree ("lat","lng");--> statement-breakpoint
 CREATE INDEX "idx_push_user" ON "push_subscriptions" USING btree ("user_id");--> statement-breakpoint

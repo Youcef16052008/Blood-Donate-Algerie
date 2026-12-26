@@ -32,7 +32,6 @@ before(async () => {
     NODE_ENV: "production",
     ENABLE_DEMO_AUTH: "false",
     HAYAT_DEMO: "off",
-    SMS_PROVIDER: "mock",
     CRON_SECRET: "",
     ADMIN_PHONE: "",
   };
@@ -56,16 +55,44 @@ test("demo auth is locked out in production", async () => {
   assert.deepEqual(await res.json(), { error: "forbidden" });
 });
 
-test("unconfigured SMS provider fails closed without a broken login screen", async () => {
-  const res = await fetch(`${BASE}/api/auth/otp`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ phone: "0550123456" }),
-  });
-  assert.equal(res.status, 503);
-  assert.deepEqual(await res.json(), { error: "sms_unavailable" });
+test("passwordless auth works in production with no SMS provider", async () => {
+  const phone = `05${String(Math.floor(10_000_000 + Math.random() * 90_000_000))}`;
+  const dob = "1995-03-04";
+  const signUp = (body) =>
+    fetch(`${BASE}/api/auth/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  const account = { phone, firstName: "Test", lastName: "User", dateOfBirth: dob, wilayaId: 31, consent: true };
+
+  const created = await signUp(account);
+  assert.equal(created.status, 200, await created.clone().text().catch(() => ""));
+  assert.equal((await created.json()).onboarded, true);
+
+  const dupe = await signUp(account);
+  assert.equal(dupe.status, 409);
+  assert.deepEqual(await dupe.json(), { error: "phone_taken" });
+
+  const signIn = (dateOfBirth) =>
+    fetch(`${BASE}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone, dateOfBirth }),
+    });
+  const wrong = await signIn("1995-03-05");
+  assert.equal(wrong.status, 401);
+  assert.deepEqual(await wrong.json(), { error: "dob_wrong" });
+
+  const back = await signIn(dob);
+  assert.equal(back.status, 200);
+  assert.equal((await back.json()).onboarded, true);
+
   const login = await fetch(`${BASE}/fr/login`);
   assert.equal(login.status, 200);
+  const html = await login.text();
+  assert.match(html, /date de naissance/i);
+  assert.doesNotMatch(html, /SMS|six chiffres|6 chiffres/i);
 });
 
 test("cron sweep requires CRON_SECRET in production", async () => {

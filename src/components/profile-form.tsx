@@ -13,6 +13,8 @@ const copy = {
   ar: {
     name: "الاسم الكامل",
     nameHint: "المستشفى والعائلة يريان اسمك الأول فقط، وبعد أن تؤكد أنك في الطريق.",
+    dob: "تاريخ الميلاد",
+    dobHint: "مع رقم هاتفك، هو مفتاح دخولك بلا كلمة سر. لا يظهر لأحد.",
     typeHint: "لا تعرفها؟ اتركها فارغة. يحدّدها المركز عند أول تبرّع.",
     sex: "الجنس",
     m: "رجل",
@@ -31,6 +33,8 @@ const copy = {
   fr: {
     name: "Nom complet",
     nameHint: "L'hôpital et la famille voient seulement votre prénom, une fois que vous êtes en route.",
+    dob: "Date de naissance",
+    dobHint: "Avec votre numéro, c'est votre clé de connexion sans mot de passe. Personne ne la voit.",
     typeHint: "Vous ne savez pas ? Laissez vide, le centre le déterminera à votre premier don.",
     sex: "Sexe",
     m: "Homme",
@@ -50,6 +54,8 @@ const copy = {
   en: {
     name: "Full name",
     nameHint: "The hospital and the family only see your first name, once you are on your way.",
+    dob: "Date of birth",
+    dobHint: "With your phone number, it is your passwordless sign-in key. Nobody sees it.",
     typeHint: "Don't know it? Leave it blank; the centre will determine it at your first donation.",
     sex: "Sex",
     m: "Man",
@@ -72,6 +78,7 @@ export type ProfileValues = {
   fullName: string;
   bloodType: BloodType | null;
   sex: "M" | "F" | null;
+  dateOfBirth: string | null;
   wilayaId: number | null;
   communeId: number | null;
   givesPlatelets: boolean;
@@ -134,6 +141,18 @@ export function ProfileForm({
             dir="auto"
             value={v.fullName}
             onChange={(e) => set({ fullName: e.target.value })}
+          />
+        )}
+      </Field>
+      <Field label={t.dob} hint={t.dobHint}>
+        {(id) => (
+          <input
+            id={id}
+            type="date"
+            className="control num max-w-xs"
+            autoComplete="bday"
+            value={v.dateOfBirth ?? ""}
+            onChange={(e) => set({ dateOfBirth: e.target.value || null })}
           />
         )}
       </Field>
