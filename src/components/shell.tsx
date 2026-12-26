@@ -158,31 +158,31 @@ export function Header() {
   ];
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white">
-      <div className="wrap flex h-16 items-center gap-2 lg:h-[4.75rem] lg:gap-4">
+      <div className="wrap flex h-16 items-center gap-1.5 sm:gap-2 lg:h-[4.75rem] lg:gap-4">
         <Link
           href={`/${locale}`}
           className="me-auto flex items-center gap-2.5 rounded-lg xl:me-2"
           aria-label={`${common[locale].brand}, ${t.home}`}
         >
-          <Logo className="h-10 w-[30px] lg:h-11 lg:w-[33px]" />
-          <span className="num whitespace-nowrap text-xl font-bold lg:text-[1.4rem]" dir={locale === "ar" ? "rtl" : "ltr"}>
+          <Logo className="h-9 w-[27px] sm:h-10 sm:w-[30px] lg:h-11 lg:w-[33px]" />
+          <span className="num whitespace-nowrap text-xl font-bold max-sm:hidden lg:text-[1.4rem]" dir={locale === "ar" ? "rtl" : "ltr"}>
             {locale === "ar" ? "حياة" : "Hayat"}
             <span className="text-teal">DZ</span>
           </span>
         </Link>
         <nav aria-label={t.main} className="hidden flex-1 items-center gap-0.5 xl:flex">
-          {links.map(([href, label]) => (
+          {links.map(([href, label], i) => (
             <Link
               key={href}
               href={`/${locale}${href}`}
               aria-current={path.startsWith(href) ? "page" : undefined}
-              className="whitespace-nowrap rounded-xl px-2.5 py-2.5 2xl:px-3.5 font-medium text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-crimson"
+              className={`whitespace-nowrap rounded-xl px-2 py-2.5 2xl:px-3.5 font-medium text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-crimson ${i >= 3 ? "max-2xl:hidden" : ""}`}
             >
               {label}
             </Link>
           ))}
         </nav>
-        <div className="max-sm:scale-[0.92] max-sm:origin-end"><LanguageSwitch /></div>
+        <div className="shrink-0"><LanguageSwitch /></div>
         <ThemeToggle label={t.theme} />
         {viewer?.hasDesk && (
           <Link href={`/${locale}/desk`} className="btn btn-soft btn-sm whitespace-nowrap max-lg:hidden">
@@ -190,7 +190,7 @@ export function Header() {
           </Link>
         )}
         {viewer?.role === "super_admin" && (
-          <Link href={`/${locale}/admin`} className="btn btn-soft btn-sm whitespace-nowrap max-lg:hidden">
+          <Link href={`/${locale}/admin`} className="btn btn-soft btn-sm whitespace-nowrap max-[1700px]:hidden">
             {t.admin}
           </Link>
         )}
@@ -198,7 +198,7 @@ export function Header() {
           <>
             <Link
               href={`/${locale}/alerts`}
-              className="relative grid size-11 place-items-center rounded-xl transition-colors hover:bg-rose"
+              className="relative grid size-11 shrink-0 place-items-center rounded-xl transition-colors hover:bg-rose"
               aria-label={`${t.alerts} (${unread})`}
             >
               <Bell className="size-[22px]" />
@@ -217,7 +217,7 @@ export function Header() {
             </Link>
           </>
         ) : (
-          <Link href={`/${locale}/login`} className="btn btn-line btn-sm">
+          <Link href={`/${locale}/login`} className="btn btn-line btn-sm shrink-0 max-sm:px-3">
             {t.signIn}
           </Link>
         )}
