@@ -422,10 +422,22 @@ test("settings have their own page, separate from the account page", async () =>
   assert.match(settings.data, /Paramètres/);
   assert.match(settings.data, /Télécharger mes données/);
   assert.match(settings.data, /Déconnexion/);
+  // …including the language, theme and notifications choices.
+  assert.match(settings.data, /Langue/);
+  assert.match(settings.data, /Thème/);
+  assert.match(settings.data, /Clair/);
+  assert.match(settings.data, /Sombre/);
+  assert.match(settings.data, /Notifications/);
 
-  // …and the account page no longer carries them, but links to Settings.
+  // …and the account page no longer carries them, but links to Settings from its corner.
   const me = await donor.get("/fr/me");
   assert.equal(me.status, 200);
   assert.doesNotMatch(me.data, /Télécharger mes données/);
   assert.match(me.data, /\/fr\/settings/);
+
+  // The Paramètres button is no longer in the global header: the signed-in
+  // home page does not link to /settings anywhere.
+  const home = await donor.get("/fr");
+  assert.equal(home.status, 200);
+  assert.doesNotMatch(home.data, /href="\/fr\/settings"/);
 });

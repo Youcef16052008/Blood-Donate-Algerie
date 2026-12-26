@@ -1,9 +1,9 @@
 "use client";
 
-import { BellRing, Download, LogOut, Pencil, Smartphone, Trash2, UserRound } from "lucide-react";
+import { BellRing, Download, LogOut, Moon, Pencil, Smartphone, Sun, Trash2, UserRound } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { common } from "@/i18n/common";
 import { api } from "@/lib/offline";
 import type { Viewer } from "@/lib/types";
@@ -14,6 +14,11 @@ const copy = {
   ar: {
     account: "حسابي",
     edit: "عدّل حسابي",
+    language: "اللغة",
+    theme: "المظهر",
+    light: "فاتح",
+    dark: "داكن",
+    notifications: "الإشعارات",
     alerts: "التنبيهات",
     active: "نبّهني بالحالات القريبة المتوافقة",
     activeHint: "ضمن 15 كم أولًا، ثم أبعد إن بقي نقص.",
@@ -41,6 +46,11 @@ const copy = {
   fr: {
     account: "Mon compte",
     edit: "Modifier mon compte",
+    language: "Langue",
+    theme: "Thème",
+    light: "Clair",
+    dark: "Sombre",
+    notifications: "Notifications",
     alerts: "Alertes",
     active: "Me prévenir des cas proches et compatibles",
     activeHint: "À moins de 15 km d'abord, puis plus loin s'il manque des poches.",
@@ -68,6 +78,11 @@ const copy = {
   en: {
     account: "My account",
     edit: "Edit my account",
+    language: "Language",
+    theme: "Theme",
+    light: "Light",
+    dark: "Dark",
+    notifications: "Notifications",
     alerts: "Alerts",
     active: "Warn me about nearby compatible cases",
     activeHint: "Within 15 km first, then farther if bags are still missing.",
@@ -175,6 +190,78 @@ function PushSwitch() {
   );
 }
 
+/** Language choice, same switch as the header but also offered here in Paramètres. */
+function LanguageChoice() {
+  const { locale } = useApp();
+  const pathname = usePathname();
+  const base = pathname.replace(/^\/(ar|fr|en)/, "") || "";
+  const items = [
+    { l: "ar" as const, label: "عربية" },
+    { l: "fr" as const, label: "FR" },
+    { l: "en" as const, label: "EN" },
+  ];
+  return (
+    <div className="grid max-w-md grid-cols-3 gap-2.5 pt-3" aria-label={copy[locale].language}>
+      {items.map((item) => (
+        <a
+          key={item.l}
+          href={`/${item.l}${base}`}
+          hrefLang={item.l}
+          lang={item.l}
+          aria-current={locale === item.l ? "true" : undefined}
+          onClick={(e) => {
+            document.cookie = `NEXT_LOCALE=${item.l}; path=/; max-age=31536000; samesite=lax`;
+            document.cookie = `hz_lang=${item.l}; path=/; max-age=31536000; samesite=lax`;
+            e.currentTarget.href = `/${item.l}${base}${window.location.search}`;
+          }}
+          className={`btn ${locale === item.l ? "btn-primary" : "btn-line"}`}
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+const subscribeTheme = (onStoreChange: () => void) => {
+  const observer = new MutationObserver(onStoreChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+};
+const readTheme = (): "light" | "dark" => (document.documentElement.classList.contains("dark") ? "dark" : "light");
+const readThemeServer = (): "light" | "dark" => "light";
+
+/** Light/dark choice — same storage keys as the header ThemeToggle. */
+function ThemeChoice() {
+  const { locale } = useApp();
+  const t = copy[locale];
+  const mode = useSyncExternalStore(subscribeTheme, readTheme, readThemeServer);
+
+  function choose(next: "light" | "dark") {
+    try {
+      localStorage.setItem("hayatdz-theme", next);
+    } catch {
+      // ignore storage failures
+    }
+    document.documentElement.classList.toggle("dark", next === "dark");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", next === "dark" ? "#0b1120" : "#ffffff");
+  }
+
+  return (
+    <div className="grid max-w-md grid-cols-2 gap-2.5 pt-3" aria-label={t.theme}>
+      <button type="button" aria-pressed={mode === "light"} onClick={() => choose("light")} className={`btn ${mode === "light" ? "btn-primary" : "btn-line"}`}>
+        <Sun className="size-5 shrink-0" aria-hidden="true" />
+        {t.light}
+      </button>
+      <button type="button" aria-pressed={mode === "dark"} onClick={() => choose("dark")} className={`btn ${mode === "dark" ? "btn-primary" : "btn-line"}`}>
+        <Moon className="size-5 shrink-0" aria-hidden="true" />
+        {t.dark}
+      </button>
+    </div>
+  );
+}
+
 /** Settings live on their own page, separate from the account summary (/me). */
 export function AccountSettings({ me }: { me: Viewer }) {
   const { locale, now, say, fail } = useApp();
@@ -221,6 +308,24 @@ export function AccountSettings({ me }: { me: Viewer }) {
       </div>
 
       <section>
+        <h2 className={heading}>{t.language}</h2>
+        <LanguageChoice />
+      </section>
+
+      <section>
+        <h2 className={heading}>{t.theme}</h2>
+        <ThemeChoice />
+      </section>
+
+      <section>
+        <h2 className={heading}>{t.notifications}</h2>
+        <div className="grid gap-5 pt-3">
+          <PushSwitch />
+          <InstallButton />
+        </div>
+      </section>
+
+      <section>
         <h2 className={heading}>{t.alerts}</h2>
         {me.bloodType ? (
           <div className="grid gap-5 pt-3">
@@ -242,8 +347,6 @@ export function AccountSettings({ me }: { me: Viewer }) {
                 void patch({ givesPlatelets: v });
               }}
             />
-            <PushSwitch />
-            <InstallButton />
             <form
               className="border-t border-line pt-5"
               onSubmit={(e) => {
