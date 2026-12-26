@@ -8,7 +8,24 @@ const globalForDb = globalThis as typeof globalThis & {
 };
 
 const isSupabase = /supabase\.com|supabase\.co|:6543\b/i.test(databaseUrl ?? "");
-const hasSslMode = /[?&]sslmode=/i.test(databaseUrl ?? "");
+
+function withoutSslMode(raw: string): string {
+  try {
+    const url = new URL(raw);
+    url.searchParams.delete("sslmode");
+    return url.toString();
+  } catch {
+    return raw;
+  }
+}
+
+// The Supabase-Vercel integration sets ?sslmode=require, which makes pg
+// verify the pooler certificate against public CAs — but Supabase's chain
+// is self-signed, so every connection dies with "self-signed certificate
+// in certificate chain". Strip sslmode and skip CA verification for
+// Supabase hosts (TLS stays on; only chain verification is skipped).
+// Verified live via /api/health diagnostics (2026-12-26).
+const effectiveUrl = databaseUrl && isSupabase ? withoutSslMode(databaseUrl) : databaseUrl;
 
 /**
  * Deferred failure: Next.js collects route config at build time without env
@@ -28,7 +45,7 @@ export const pool =
   globalForDb.__arenaNextJsPostgresqlPool ??
   (databaseUrl
     ? new Pool({
-        connectionString: databaseUrl,
+        connectionString: effectiveUrl,
         // Supavisor transaction pooler (port 6543) on Vercel Serverless: small, short-lived pool.
         // Safe with node-postgres/drizzle: pg uses unnamed prepared statements (no named PREPARE),
         // so there is no `prepare: false` postgres-js toggle to set here.
@@ -39,8 +56,8 @@ export const pool =
         allowExitOnIdle: true,
         application_name: "hayatdz",
         // Supabase pooler uses TLS; don't enforce CA-chain validation here because
-        // serverless runtimes may not trust the pooler chain (self-signed in chain).
-        ...(isSupabase && !hasSslMode ? { ssl: { rejectUnauthorized: false } } : {}),
+        // the pooler chain is self-signed (see withoutSslMode above).
+        ...(isSupabase ? { ssl: { rejectUnauthorized: false } } : {}),
       })
     : unavailablePool);
 
