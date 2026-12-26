@@ -5,7 +5,7 @@ import { ensureReady } from "@/server/boot";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const hasDb = Boolean(process.env.DATABASE_URL);
+  const hasDb = Boolean(process.env.DATABASE_URL || process.env.POSTGRES_URL);
   try {
     await ensureReady();
     await db.execute(sql`select 1`);
