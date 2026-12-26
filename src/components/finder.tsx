@@ -22,7 +22,7 @@ export function Finder({ wilayas }: { wilayas: WilayaView[] }) {
 
   return (
     <form
-      className="grid grid-cols-2 gap-3 sm:max-w-xl"
+      className="mt-4 flex flex-wrap items-end gap-3"
       onSubmit={(e) => {
         e.preventDefault();
         const q = new URLSearchParams();
@@ -31,7 +31,7 @@ export function Finder({ wilayas }: { wilayas: WilayaView[] }) {
         router.push(`/${locale}/urgent${q.size ? `?${q}` : ""}`);
       }}
     >
-      <label>
+      <label className="min-w-40 flex-1">
         <span className="mb-1.5 block font-semibold">{t.type}</span>
         <select className="control" value={type} onChange={(e) => setType(e.target.value)}>
           <option value="">{t.unknown}</option>
@@ -42,11 +42,11 @@ export function Finder({ wilayas }: { wilayas: WilayaView[] }) {
           ))}
         </select>
       </label>
-      <label>
+      <label className="min-w-40 flex-1">
         <span className="mb-1.5 block font-semibold">{t.wilaya}</span>
         <WilayaSelect wilayas={wilayas} all={t.all} value={wilaya} onChange={(e) => setWilaya(e.target.value)} />
       </label>
-      <button type="submit" className="btn btn-primary btn-lg col-span-2">
+      <button type="submit" className="btn btn-primary btn-lg shrink-0 px-8">
         {t.go}
       </button>
     </form>
