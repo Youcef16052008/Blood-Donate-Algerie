@@ -29,14 +29,14 @@ const copy = {
     alt: "Des bénévoles d'un club universitaire accueillent les donneurs devant une tente et un camion de collecte",
   },
   en: {
-    title: "Collectes de sang",
-    lead: "Réservez votre place, gardez le code sur votre téléphone, évitez la file.",
-    none: "Aucune collecte annoncée",
-    noneBody: "Les clubs et associations vérifiés publient leurs collectes ici. Vous en organisez une ?",
-    join: "Inscrire notre équipe",
-    host: "Vous organisez une collecte ?",
-    hostBody: "Les équipes vérifiées publient leurs collectes et enregistrent les arrivées en scannant les codes, même sans réseau.",
-    alt: "Des bénévoles d'un club universitaire accueillent les donneurs devant une tente et un camion de collecte",
+    title: "Blood drives",
+    lead: "Book your spot, keep the code on your phone, skip the line.",
+    none: "No drive announced",
+    noneBody: "Verified clubs and associations publish their drives here. Are you organizing one?",
+    join: "Register our team",
+    host: "Are you organizing a drive?",
+    hostBody: "Verified teams publish their drives and record arrivals by scanning codes, even without a network.",
+    alt: "Volunteers from a university club welcome donors in front of a tent and a collection truck",
   }
 };
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -76,13 +76,13 @@ export default async function DrivesPage({ params, searchParams }: Props) {
       </div>
       <aside className="lg:pt-6">
         <Image
-          src="/art/drive.webp"
+          src="/images/drive-algiers.jpg"
           alt={t.alt}
           width={1500}
           height={992}
           priority
           sizes="(min-width: 1024px) 460px, 92vw"
-          className="w-full"
+          className="w-full rounded-[1.75rem] shadow-card ring-1 ring-black/5"
         />
         <h2 className="mt-7 text-2xl">{t.host}</h2>
         <p className="mt-2 text-ink-2">{t.hostBody}</p>

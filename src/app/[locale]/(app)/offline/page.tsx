@@ -25,13 +25,13 @@ const copy = {
     ],
   },
   en: {
-    title: "Pas de réseau",
-    body: "Cette page n'est pas enregistrée sur votre téléphone. Celles-ci marchent sans internet :",
+    title: "No network",
+    body: "This page is not saved on your phone. These work without internet:",
     links: [
-      ["/urgent", "Derniers cas urgents enregistrés"],
-      ["/centres", "Annuaire des centres des 69 wilayas"],
-      ["/eligibility", "Puis-je donner ?"],
-      ["/urgent/new", "Écrire une demande, envoyée au retour du réseau"],
+      ["/urgent", "Latest saved urgent cases"],
+      ["/centres", "Directory of centres across the 69 wilayas"],
+      ["/eligibility", "Can I donate?"],
+      ["/urgent/new", "Write a request, sent when the network returns"],
     ],
   }
 };

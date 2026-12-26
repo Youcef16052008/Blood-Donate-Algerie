@@ -21,9 +21,9 @@ const copy = {
     text: (bags: string, w: string) => `${bags} à trouver à ${w}. Si votre groupe convient, ouvrez la page et dites « Je suis en route ».`,
   },
   en: {
-    back: "Tous les cas ouverts",
-    title: (t: string, p: string) => `Sang ${t} demandé, ${p}`,
-    text: (bags: string, w: string) => `${bags} à trouver à ${w}. Si votre groupe convient, ouvrez la page et dites « Je suis en route ».`,
+    back: "All open cases",
+    title: (t: string, p: string) => `${t} blood needed, ${p}`,
+    text: (bags: string, w: string) => `${bags} needed in ${w}. If your blood type matches, open the page and say “I'm on my way”.`,
   }
 };
 

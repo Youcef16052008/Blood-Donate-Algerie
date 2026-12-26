@@ -37,17 +37,17 @@ const copy = {
     all: "Prochaines collectes",
   },
   en: {
-    join: "J'y serai",
-    login: "Me connecter et réserver",
-    ticket: "Votre billet",
-    show: "Montrez ce code au bénévole en arrivant. Il marche même sans internet.",
-    leave: "Annuler mon inscription",
-    joined: "Votre place est réservée.",
-    left: "Inscription annulée.",
-    in: "Votre arrivée est enregistrée.",
-    done: "Vous avez donné lors de cette collecte. Merci.",
-    over: "Cette collecte est terminée. Merci à tous les participants.",
-    all: "Prochaines collectes",
+    join: "I'll be there",
+    login: "Sign in and book",
+    ticket: "Your ticket",
+    show: "Show this code to the volunteer when you arrive. It works even without internet.",
+    leave: "Cancel my booking",
+    joined: "Your spot is booked.",
+    left: "Booking cancelled.",
+    in: "Your arrival is recorded.",
+    done: "You donated at this drive. Thank you.",
+    over: "This drive has ended. Thank you to all participants.",
+    all: "Upcoming drives",
   }
 };
 type TicketView = { token: string; checkedInAt: string | null; donatedAt: string | null } | null;

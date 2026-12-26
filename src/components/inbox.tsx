@@ -18,10 +18,10 @@ const copy = {
     fresh: "Nouveau",
   },
   en: {
-    none: "Aucune alerte",
-    body: "Le radar vous prévient quand quelqu'un près de vous a besoin de votre groupe.",
-    cta: "Cas ouverts maintenant",
-    fresh: "Nouveau",
+    none: "No alerts",
+    body: "The radar warns you when someone near you needs your blood type.",
+    cta: "Open cases now",
+    fresh: "New",
   }
 };
 

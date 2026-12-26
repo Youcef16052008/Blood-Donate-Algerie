@@ -91,13 +91,38 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 1440, height: 900 
   }
 }
 
+test("anonymous header fits 360px in fr/en/ar (no horizontal overflow, theme toggle keeps its width)", async () => {
+  const context = await browser.newContext({ viewport: { width: 360, height: 800 } });
+  const page = await context.newPage();
+  try {
+    for (const path of ["/fr", "/en", "/ar", "/fr/urgent", "/en/urgent", "/fr/login", "/en/login"]) {
+      const res = await page.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" });
+      assert.ok(res && res.status() < 400, `${path} returned ${res?.status()}`);
+      await page.evaluate(() => document.fonts.ready);
+      const info = await page.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        themeWidth: document.querySelector("header button[aria-label]")?.getBoundingClientRect().width ?? 0,
+      }));
+      assert.ok(info.overflow <= 1, `${path} anonymous overflow: ${info.overflow}px`);
+      assert.ok(info.themeWidth >= 44, `${path} theme toggle crushed to ${info.themeWidth}px`);
+    }
+    // English locale must render English, not the French fallback copy.
+    await page.goto(`${BASE}/en/urgent`, { waitUntil: "domcontentloaded" });
+    assert.match(await page.textContent("h1"), /Urgent cases/);
+    await page.goto(`${BASE}/en`, { waitUntil: "domcontentloaded" });
+    assert.match(await page.textContent("h1"), /Be the hope someone needs/);
+  } finally {
+    await context.close();
+  }
+});
+
 test("hero primary actions are above the fold at 375x812 in Arabic RTL and French LTR", async () => {
   const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
   const page = await context.newPage();
   try {
     for (const [path, expected] of [
-      ["/fr", ["Voir les cas urgents", "S'inscrire comme donneur"]],
-      ["/ar", ["شاهد الحالات العاجلة", "سجّل كمتبرّع"]],
+      ["/fr", ["Voir les urgences près de moi", "S'inscrire comme donneur"]],
+      ["/ar", ["شوف الحالات المستعجلة قريب منك", "سجّل كمتبرّع"]],
     ]) {
       await page.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" });
       for (const label of expected) {

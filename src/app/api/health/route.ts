@@ -13,10 +13,13 @@ export async function GET() {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error("[health]", error);
-    const safe = message
-      .replace(/postgresql:\/\/[^\s]+/gi, "[redacted-db-url]")
-      .replace(/password=[^\s&]+/gi, "password=[redacted]")
-      .slice(0, 200);
+    const safe =
+      process.env.NODE_ENV === "production"
+        ? "database unavailable"
+        : message
+            .replace(/postgresql:\/\/[^\s]+/gi, "[redacted-db-url]")
+            .replace(/password=[^\s&]+/gi, "password=[redacted]")
+            .slice(0, 200);
     return Response.json({ ok: false, db: hasDb, error: safe }, { status: 500 });
   }
 }

@@ -28,14 +28,14 @@ const copy = {
     back: "Toutes les collectes",
   },
   en: {
-    title: "Enregistrer un donneur",
-    privateTitle: "Billet de collecte de sang",
+    title: "Check in a donor",
+    privateTitle: "Blood drive ticket",
     privateBody:
-      "Ce code correspond au billet d'un donneur. Aucune donnée personnelle n'est affichée hors de l'équipe vérifiée de la collecte.",
-    signIn: "Connexion de l'équipe",
-    notStaff: "Ce compte ne fait pas partie de l'équipe de cette collecte.",
-    noTicket: "Aucune collecte ne correspond à ce code.",
-    back: "Toutes les collectes",
+      "This code belongs to a donor's ticket. No personal data is shown outside the drive's verified team.",
+    signIn: "Team sign-in",
+    notStaff: "This account is not part of this drive's team.",
+    noTicket: "No drive matches this code.",
+    back: "All drives",
   }
 };
 

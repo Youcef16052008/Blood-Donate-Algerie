@@ -230,7 +230,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       <section className="wrap grid items-center gap-x-10 gap-y-5 pb-10 pt-4 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:pb-14 lg:pt-10">
         <HeroMedia alt={t.heroAlt} />
-        <div>
+        <div className="max-lg:-order-1">
           <h1 className="text-[2.15rem] sm:text-5xl xl:text-[3.9rem]">{t.h1}</h1>
           <p className="mt-3 max-w-xl text-lg text-ink-2 lg:mt-5 lg:text-xl">{t.lead}</p>
           <div className="mt-5 flex flex-wrap gap-3 lg:mt-7">
@@ -404,12 +404,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
           <div className="min-w-0">
             <Image
-              src="/art/drive.webp"
+              src="/images/drive-algiers.jpg"
               alt={t.drivesAlt}
               width={1500}
               height={992}
               sizes="(min-width: 1024px) 480px, 92vw"
-              className="w-full"
+              className="w-full rounded-[1.75rem] shadow-card ring-1 ring-black/5"
             />
             <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6">
               <h2 className="text-xl">

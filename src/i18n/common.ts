@@ -133,7 +133,69 @@ const fr: Common = {
   },
 };
 
-const en: typeof ar = { ...fr };
+const en: Common = {
+  brand: "HayatDZ",
+  component: { whole_blood: "Whole blood", platelets: "Platelets", plasma: "Plasma" },
+  stock: { critical: "Critical", low: "Low", stable: "Stable" },
+  facility: { cts: "CTS", chu: "University hospital", eph: "Public hospital", ehs: "Specialized facility", clinic: "Clinic" },
+  orgType: {
+    hospital_cts: "Hospital or blood centre",
+    association: "Association",
+    youth_club: "Youth or university club",
+    red_crescent: "Local Red Crescent committee",
+    mosque: "Mosque",
+  },
+  role: { citizen: "Donor", org_admin: "Club manager", hospital_admin: "Hospital coordinator", super_admin: "HayatDZ team" },
+  caseStatus: { open: "Open", fulfilled: "Covered", expired: "Expired", cancelled: "Closed" },
+  pledge: { on_the_way: "On the way", arrived: "Arrived at the centre", completed: "Donated", cancelled: "Cancelled" },
+  verified: "Verified",
+  community: "Community",
+  bags: (n) => frPlural(n, "bag", "bags"),
+  donors: (n) => (n === 0 ? "No donors" : frPlural(n, "donor", "donors")),
+  cases: (n) => (n === 0 ? "No cases" : frPlural(n, "case", "cases")),
+  km: (n) => `${n} km`,
+  save: "Save",
+  cancel: "Cancel",
+  close: "Close",
+  back: "Back",
+  retry: "Try again",
+  signIn: "Sign in",
+  allWilayas: "All wilayas",
+  wilaya: "Wilaya",
+  chooseWilaya: "Choose the wilaya",
+  bloodType: "Blood type",
+  queued: "Saved on your phone. Sent as soon as the network returns.",
+  errors: {
+    network: "No connection. Check the network, then try again.",
+    unauthorized: "Sign in to continue.",
+    forbidden: "Your account does not have access to this action.",
+    not_found: "Not found. The case may have been closed.",
+    invalid: "Some fields are empty or incorrect.",
+    phone_invalid: "Enter an Algerian number starting with 05, 06 or 07.",
+    otp_wrong: "Incorrect code. Check it and try again.",
+    otp_expired: "This code has expired. Ask for a new one.",
+    otp_rate: "Too many codes requested. Wait ten minutes, then try again.",
+    sms_failed: "The SMS was not sent. Try again in a moment.",
+    sms_unavailable: "The SMS service is not enabled right now. Use Google sign-in.",
+    cooldown: "You donated recently. Your body needs time before the next donation.",
+    case_closed: "This case is closed or already covered.",
+    case_full: "All requested bags are covered. No additional donation can be confirmed.",
+    conflict: "The case was already covered or closed while offline: the saved action was not sent.",
+    own_case: "You cannot respond to your own request.",
+    pledged_elsewhere: "You are already on your way to another case. Cancel it first if you change your mind.",
+    profile_missing: "Complete your profile first.",
+    incompatible: "Your blood type is not compatible with this case.",
+    too_many_cases: "Limit reached: three requests per 24 hours.",
+    file_type: "The file must be an image or a PDF.",
+    file_size: "The file exceeds 5 MB.",
+    already_applied: "You already have an application under review.",
+    drive_closed: "This drive has ended.",
+    ticket_unknown: "This code does not belong to this drive.",
+    drive_dates: "The drive must end after it starts.",
+    demo_locked: "Shared demo account, it cannot be deleted. Try with an account created by phone number.",
+    server: "Something went wrong on our side. Try again in a moment.",
+  },
+};
 export const common: Record<Locale, Common> = { ar, fr, en };
 
 export const errorText = (locale: Locale, code: string) => common[locale].errors[code] ?? common[locale].errors.server;
@@ -150,60 +212,98 @@ export function alertText(locale: Locale, kind: string, p: AlertPayload): { titl
     case "case_match":
       return isAr
         ? { title: `مطلوب ${type} على بعد ${km} كم`, body: `${place}. زمرتك متوافقة. هل يمكنك الذهاب؟` }
-        : { title: `${type} demandé à ${km} km`, body: `${place}. Votre groupe est compatible. Pouvez-vous y aller ?` };
+        : isEn
+          ? { title: `${type} needed ${km} km away`, body: `${place}. Your blood type matches. Can you go?` }
+          : { title: `${type} demandé à ${km} km`, body: `${place}. Votre groupe est compatible. Pouvez-vous y aller ?` };
     case "pledge_new":
       return isAr
         ? { title: "متبرّع في الطريق إليكم", body: `${place}. تابع العدّاد من صفحة الطلب.` }
-        : { title: "Un donneur est en route", body: `${place}. Suivez le compteur sur la page du cas.` };
+        : isEn
+          ? { title: "A donor is on the way to you", body: `${place}. Follow the counter on the case page.` }
+          : { title: "Un donneur est en route", body: `${place}. Suivez le compteur sur la page du cas.` };
     case "pledge_arrived":
       return isAr
         ? { title: "وصل متبرّع إلى المركز", body: `${place}. أكّد التبرّع بعد انتهائه.` }
-        : { title: "Un donneur est arrivé au centre", body: `${place}. Confirmez le don une fois terminé.` };
+        : isEn
+          ? { title: "A donor has arrived at the centre", body: `${place}. Confirm the donation once it is done.` }
+          : { title: "Un donneur est arrivé au centre", body: `${place}. Confirmez le don une fois terminé.` };
     case "donation_confirmed":
       return isAr
         ? { title: "تأكّد تبرّعك. شكرًا لك", body: "أوقفنا تنبيهاتك إلى أن يصبح جسمك جاهزًا من جديد." }
-        : { title: "Votre don est confirmé. Merci", body: "Vos alertes sont en pause jusqu'à votre prochain don possible." };
+        : isEn
+          ? { title: "Your donation is confirmed. Thank you", body: "Your alerts are paused until your body is ready again." }
+          : { title: "Votre don est confirmé. Merci", body: "Vos alertes sont en pause jusqu'à votre prochain don possible." };
     case "message":
-      return isAr ? { title: "رسالة جديدة", body: p.textAr ?? "" } : { title: "Nouveau message", body: p.textFr ?? "" };
+      return isAr
+        ? { title: "رسالة جديدة", body: p.textAr ?? "" }
+        : isEn
+          ? { title: "New message", body: p.textFr ?? "" }
+          : { title: "Nouveau message", body: p.textFr ?? "" };
     case "case_to_verify":
       return isAr
         ? { title: `حالة جديدة تنتظر توثيقكم: ${type}`, body: `${place}. اطّلعوا على الوصفة ووثّقوها ليتّسع النداء.` }
-        : {
-            title: `Un cas attend votre vérification : ${type}`,
-            body: `${place}. Lisez le bon de sang et validez-le pour élargir l'appel.`,
-          };
+        : isEn
+          ? {
+              title: `A case is waiting for your verification: ${type}`,
+              body: `${place}. Read the blood slip and verify it to widen the appeal.`,
+            }
+          : {
+              title: `Un cas attend votre vérification : ${type}`,
+              body: `${place}. Lisez le bon de sang et validez-le pour élargir l'appel.`,
+            };
     case "case_verified":
       return isAr
         ? { title: "وُثّق طلبك", body: `بواسطة ${org}. يتّسع نطاق التنبيه الآن تلقائيًا.` }
-        : { title: "Votre demande est vérifiée", body: `Par ${org}. Le rayon d'alerte s'élargit maintenant automatiquement.` };
+        : isEn
+          ? { title: "Your request is verified", body: `By ${org}. The alert radius now widens automatically.` }
+          : { title: "Votre demande est vérifiée", body: `Par ${org}. Le rayon d'alerte s'élargit maintenant automatiquement.` };
     case "case_rejected":
       return isAr
         ? { title: "لم يُوثّق طلبك", body: "أضف صورة أوضح لوصفة الدم من صفحة الطلب." }
-        : { title: "Demande non vérifiée", body: "Ajoutez une photo plus nette du bon de sang depuis la page du cas." };
+        : isEn
+          ? { title: "Request not verified", body: "Add a clearer photo of the blood slip from the case page." }
+          : { title: "Demande non vérifiée", body: "Ajoutez une photo plus nette du bon de sang depuis la page du cas." };
     case "case_fulfilled":
       return isAr
         ? { title: "اكتملت كل الأكياس", body: `${place}. شكرًا لكل من تحرّك.` }
-        : { title: "Toutes les poches sont couvertes", body: `${place}. Merci à tous ceux qui se sont déplacés.` };
+        : isEn
+          ? { title: "All bags are covered", body: `${place}. Thank you to everyone who came forward.` }
+          : { title: "Toutes les poches sont couvertes", body: `${place}. Merci à tous ceux qui se sont déplacés.` };
     case "donor_released":
       return isAr
         ? { title: "لا داعي للتنقّل، شكرًا لك", body: `${place}: لم تعد هناك حاجة إلى كيس إضافي. حالات أخرى تنتظر زمرتك.` }
-        : {
-            title: "Plus besoin de vous déplacer, merci",
-            body: `${place} : plus aucune poche ne manque. D'autres cas attendent votre groupe.`,
-          };
+        : isEn
+          ? {
+              title: "No need to travel, thank you",
+              body: `${place}: no more bags are needed. Other cases are waiting for your blood type.`,
+            }
+          : {
+              title: "Plus besoin de vous déplacer, merci",
+              body: `${place} : plus aucune poche ne manque. D'autres cas attendent votre groupe.`,
+            };
     case "case_expiring":
       return isAr
         ? { title: "طلبك ينتهي قريبًا", body: "هل ما زلتم بحاجة إلى دم؟ جدّده بلمسة واحدة." }
-        : { title: "Votre demande expire bientôt", body: "Toujours besoin de sang ? Renouvelez-la d'un geste." };
+        : isEn
+          ? { title: "Your request expires soon", body: "Do you still need blood? Renew it in one tap." }
+          : { title: "Votre demande expire bientôt", body: "Toujours besoin de sang ? Renouvelez-la d'un geste." };
     case "org_approved":
       return isAr
         ? { title: "قُبل انضمام مؤسستك", body: `${org}. مكتب العمل جاهز لك.` }
-        : { title: "Votre organisation est vérifiée", body: `${org}. Votre espace de travail est prêt.` };
+        : isEn
+          ? { title: "Your organization is verified", body: `${org}. Your workspace is ready.` }
+          : { title: "Votre organisation est vérifiée", body: `${org}. Votre espace de travail est prêt.` };
     case "org_rejected":
       return isAr
         ? { title: "لم يُقبل طلب الانضمام", body: `${org}. أعد الإرسال بوثيقة أوضح.` }
-        : { title: "Demande d'adhésion refusée", body: `${org}. Renvoyez un document plus lisible.` };
+        : isEn
+          ? { title: "Application refused", body: `${org}. Please resubmit a clearer document.` }
+          : { title: "Demande d'adhésion refusée", body: `${org}. Renvoyez un document plus lisible.` };
     default:
-      return isAr ? { title: "نداء وطني", body: p.textAr ?? "" } : { title: "Appel national", body: p.textFr ?? "" };
+      return isAr
+        ? { title: "نداء وطني", body: p.textAr ?? "" }
+        : isEn
+          ? { title: "National appeal", body: p.textFr ?? "" }
+          : { title: "Appel national", body: p.textFr ?? "" };
   }
 }

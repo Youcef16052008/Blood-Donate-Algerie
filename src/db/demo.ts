@@ -5,6 +5,7 @@ import { db } from "@/db";
 import {
   alerts,
   bloodDrives,
+  broadcasts,
   caseMessages,
   casePledges,
   communes,
@@ -121,6 +122,14 @@ const VERIFIED_CENTRES = [
   "EPH Ibn Sina, Adrar",
   "CHU Mustapha Baghdadi",
   "Hôpital de Ghardaïa",
+  "Centre du sang de Chéraga",
+  "CHU Mohamed Lamine Debaghine, Bab El Oued",
+  "CHU Nafissa Hamoud, Hussein Dey",
+  "Centre de transfusion sanguine de Béjaïa",
+  "Centre de transfusion sanguine de Blida",
+  "Centre de transfusion sanguine de Tlemcen",
+  "Centre de transfusion sanguine de Tizi Ouzou",
+  "Centre de transfusion sanguine de Sidi Bel Abbès",
 ];
 
 type DemoCase = {
@@ -136,6 +145,7 @@ type DemoCase = {
   h: number;
   note?: string;
   family?: boolean;
+  thread?: boolean;
   closed?: boolean;
 };
 const CASES: DemoCase[] = [
@@ -208,6 +218,41 @@ const CASES: DemoCase[] = [
   { w: 65, at: "Hôpital Commandant Saâdaoui El Mokhtar", t: "O+", need: 3, h: 2 },
   { w: 2, at: "Hôpital Ouled Mohamed", t: "A+", need: 2, h: 6.8 },
   { w: 31, at: "CHU d'Oran", t: "O+", need: 2, done: 2, by: "hospital", h: 26, closed: true },
+  {
+    w: 31,
+    at: "EPH Akid Othmane, Aïn El Turck",
+    t: "O+",
+    need: 3,
+    done: 1,
+    here: 1,
+    by: "hospital",
+    h: 1.8,
+    note: "حادث على الطريق الساحلي. قسم الاستعجالات.",
+  },
+  { w: 16, at: "CHU Mohamed Lamine Debaghine, Bab El Oued", t: "A-", c: "platelets", need: 2, by: "hospital", h: 3.8, note: "Plaquettes avant l'intervention, service d'hématologie." },
+  { w: 16, at: "CHU Nafissa Hamoud, Hussein Dey", t: "B+", need: 4, done: 2, by: "hospital", h: 9.5 },
+  { w: 16, at: "Centre du sang de Chéraga", t: "O-", need: 6, way: 2, by: "hospital", h: 5.2, note: "احتياطي الطوارئ للجراحة القلبية. شكرًا للمتبرعين." },
+  { w: 23, at: "Hôpital Dorban", t: "O+", need: 3, by: "club", h: 2.8, note: "Service de chirurgie générale. Merci d'appeler avant de venir." },
+  { w: 23, at: "EHS Abdellah Nouaouria, El Bouni", t: "A+", need: 2, h: 11, family: true, note: "أبي في مصلحة أمراض القلب. جزاكم الله خيرًا." },
+  { w: 25, at: "EPH d'El Khroub", t: "O-", need: 3, way: 1, h: 6.4 },
+  { w: 9, at: "Centre de transfusion sanguine de Blida", t: "AB+", c: "plasma", need: 2, by: "hospital", h: 4.6 },
+  { w: 6, at: "Centre de transfusion sanguine de Béjaïa", t: "B-", need: 3, done: 1, by: "hospital", h: 7.7, note: "Service de chirurgie. Merci d'appeler avant de venir." },
+  { w: 13, at: "Centre de transfusion sanguine de Tlemcen", t: "A+", need: 4, here: 1, by: "club", h: 3.1 },
+  { w: 15, at: "Centre de transfusion sanguine de Tizi Ouzou", t: "O+", need: 5, done: 3, here: 1, by: "hospital", h: 16 },
+  { w: 22, at: "Centre de transfusion sanguine de Sidi Bel Abbès", t: "B+", need: 2, h: 8.8 },
+  { w: 27, at: "Hôpital de Kharouba", t: "O+", need: 3, h: 13.5 },
+  { w: 29, at: "Centre de don de sang de Mascara", t: "A-", need: 2, done: 1, by: "hospital", h: 20 },
+  { w: 30, at: "Hôpital Mohamed Boudiaf", t: "AB-", need: 2, h: 1.2, note: "نزيف حاد بعد عملية جراحية. مصلحة الجراحة العامة." },
+  { w: 46, at: "Hôpital Dr Benzerdjeb", t: "O+", need: 3, way: 1, h: 10.6 },
+  { w: 19, at: "CHU Saâdna Abdennour", t: "O-", need: 4, done: 1, way: 1, by: "hospital", h: 30 },
+  { w: 31, at: "CHU d'Oran", t: "A+", c: "platelets", need: 3, done: 3, by: "hospital", h: 40, closed: true },
+  { w: 16, at: "CHU Mustapha Pacha", t: "O+", need: 8, done: 4, here: 2, way: 1, by: "hospital", h: 26 },
+  { w: 5, at: "CHU Benflis Touhami", t: "B-", need: 2, h: 2.2, family: true, note: "أختي في مصلحة الولادة وتحتاج دمًا اليوم. شكرًا." },
+  { w: 47, at: "Hôpital de Ghardaïa", t: "AB+", need: 2, done: 2, by: "hospital", h: 44, closed: true },
+  { w: 68, at: "Hôpital Bachir Rezig", t: "A+", need: 3, way: 2, h: 5.9 },
+  { w: 15, at: "CHU Nedir Mohamed", t: "O-", need: 2, h: 0.9 },
+  { w: 31, at: "Centre de transfusion sanguine d'Oran", t: "AB-", c: "plasma", need: 2, way: 1, by: "hospital", h: 15, thread: true },
+  { w: 25, at: "CHU Ibn Badis", t: "B+", need: 3, done: 1, here: 1, by: "club", h: 18 },
 ];
 
 const CLUBS = [
@@ -216,39 +261,68 @@ const CLUBS = [
     ar: "نادي الحياة، جامعة وهران",
     fr: "Club El Hayat, Université d'Oran",
     type: "youth_club" as const,
-    past: [31, 4],
-    next: [[3, 34]],
+    past: [
+      [31, 4],
+      [15, 22],
+      [52, 31],
+    ],
+    next: [
+      [3, 34],
+      [10, 15],
+      [21, 8],
+    ],
   },
   {
     w: 25,
     ar: "جمعية قطرة أمل، قسنطينة",
     fr: "Association Goutte d'espoir, Constantine",
     type: "association" as const,
-    past: [22, 9],
-    next: [[5, 18]],
+    past: [
+      [22, 9],
+      [47, 18],
+    ],
+    next: [
+      [5, 18],
+      [14, 11],
+    ],
   },
   {
     w: 19,
     ar: "نادي إيثار، جامعة سطيف",
     fr: "Club Ithar, Université de Sétif",
     type: "youth_club" as const,
-    past: [26, 12],
-    next: [[12, 9]],
+    past: [
+      [26, 12],
+      [58, 20],
+    ],
+    next: [
+      [12, 9],
+      [19, 6],
+    ],
   },
   {
     w: 16,
     ar: "نادي نبض، كلية الطب بالجزائر",
     fr: "Club Nabd, Faculté de médecine d'Alger",
     type: "youth_club" as const,
-    past: [28, 6],
-    next: [[8, 27]],
+    past: [
+      [28, 6],
+      [64, 24],
+    ],
+    next: [
+      [8, 27],
+      [17, 14],
+    ],
   },
   {
     w: 30,
     ar: "جمعية نبض الجنوب، ورقلة",
     fr: "Association Nabd El Djanoub, Ouargla",
     type: "association" as const,
-    past: [11, 17],
+    past: [
+      [11, 17],
+      [39, 13],
+    ],
     next: [[6, 12]],
   },
   {
@@ -256,10 +330,76 @@ const CLUBS = [
     ar: "نادي تويزة، جامعة تيزي وزو",
     fr: "Club Tiwizi, Université de Tizi Ouzou",
     type: "youth_club" as const,
-    past: [19, 20],
-    next: [[15, 6]],
+    past: [
+      [19, 20],
+      [44, 16],
+    ],
+    next: [
+      [15, 6],
+      [24, 9],
+    ],
   },
-  { w: 68, ar: "شباب الخير، بوسعادة", fr: "Jeunesse El Kheir, Bou Saâda", type: "association" as const, past: [8, 23], next: [] },
+  {
+    w: 68,
+    ar: "شباب الخير، بوسعادة",
+    fr: "Jeunesse El Kheir, Bou Saâda",
+    type: "association" as const,
+    past: [
+      [8, 23],
+      [30, 12],
+    ],
+    next: [[9, 5]],
+  },
+  {
+    w: 23,
+    ar: "جمعية يد العون، عنابة",
+    fr: "Association Yad El Aoun, Annaba",
+    type: "association" as const,
+    past: [
+      [19, 17],
+      [41, 9],
+    ],
+    next: [[7, 21]],
+  },
+  {
+    w: 13,
+    ar: "نادي الأمل، جامعة تلمسان",
+    fr: "Club El Amel, Université de Tlemcen",
+    type: "youth_club" as const,
+    past: [
+      [24, 14],
+      [49, 10],
+    ],
+    next: [
+      [6, 18],
+      [13, 7],
+    ],
+  },
+  {
+    w: 6,
+    ar: "جمعية قطرة حياة، بجاية",
+    fr: "Association Goutte de vie, Béjaïa",
+    type: "association" as const,
+    past: [
+      [12, 19],
+      [33, 11],
+    ],
+    next: [[11, 13]],
+  },
+  {
+    w: 9,
+    ar: "نادي النبض، جامعة البليدة",
+    fr: "Club Ennabd, Université de Blida",
+    type: "youth_club" as const,
+    past: [
+      [9, 26],
+      [36, 15],
+    ],
+    next: [
+      [4, 30],
+      [18, 10],
+    ],
+  },
 ];
 
 export async function seedDemo() {
@@ -401,7 +541,9 @@ export async function seedDemo() {
     .insert(organizations)
     .values(
       CLUBS.map((c) => {
-        const town = inWilaya(c.w).find((p) => p.nameFr === c.fr.split(/, |d'|de /).pop()) ?? inWilaya(c.w)[0];
+        const wanted = c.fr.split(/, |d'|de /).pop() ?? "";
+        const bare = (x: string) => x.normalize("NFD").replace(/\p{M}/gu, "");
+        const town = inWilaya(c.w).find((p) => bare(p.nameFr) === bare(wanted)) ?? inWilaya(c.w)[0];
         return {
           nameAr: c.ar,
           nameFr: c.fr,
@@ -432,6 +574,7 @@ export async function seedDemo() {
   const directory = await db.select().from(organizations).where(eq(organizations.source, "osm"));
   const busy = new Set<string>();
   const openIds: string[] = [];
+  const openCases: { id: string; t: BloodType; w: number; v: boolean; p: string; pa: string }[] = [];
 
   for (const [i, c] of CASES.entries()) {
     const place = directory.find((o) => o.wilayaId === c.w && o.nameFr === c.at)!;
@@ -491,7 +634,7 @@ export async function seedDemo() {
           .set({ lastDonationAt: at, nextEligibleAt: new Date(at.getTime() + COOLDOWN_DAYS[d.sex ?? "M"] * DAY) })
           .where(eq(profiles.id, d.id));
       }
-      if (c.family && k === 0) {
+      if ((c.family || c.thread) && k === 0) {
         const say = (senderId: string, body: string, m: number) => ({
           caseId: row.id,
           donorId: d.id,
@@ -499,12 +642,17 @@ export async function seedDemo() {
           body,
           createdAt: new Date(createdAt.getTime() + m * 60_000),
         });
-        await db
-          .insert(caseMessages)
-          .values([
-            say(d.id, "السلام عليكم، زمرتي متوافقة وأنا قريب من المستشفى. أصل بعد نصف ساعة.", 21),
-            say(family.id, "وعليكم السلام، بارك الله فيك. مصلحة أمراض الدم، الطابق الأول. أنتظرك عند المدخل.", 24),
-          ]);
+        await db.insert(caseMessages).values(
+          c.family
+            ? [
+                say(d.id, "السلام عليكم، زمرتي متوافقة وأنا قريب من المستشفى. أصل بعد نصف ساعة.", 21),
+                say(family.id, "وعليكم السلام، بارك الله فيك. مصلحة أمراض الدم، الطابق الأول. أنتظرك عند المدخل.", 24),
+              ]
+            : [
+                say(d.id, "Bonjour, je suis compatible et à dix minutes de l'hôpital. Je pars maintenant.", 18),
+                say(hospital.id, "Merci beaucoup. Service de transfusion, entrée principale — présentez-vous au comptoir d'accueil.", 22),
+              ],
+        );
       }
     }
     if (c.done || c.here) {
@@ -513,7 +661,10 @@ export async function seedDemo() {
         .set({ firstArrivalAt: new Date(createdAt.getTime() + (24 + i * 3) * 60_000) })
         .where(eq(urgentCases.id, row.id));
     }
-    if (!c.closed) openIds.push(row.id);
+    if (!c.closed) {
+      openIds.push(row.id);
+      openCases.push({ id: row.id, t: c.t, w: c.w, v: Boolean(verifier), p: place.nameFr, pa: place.nameAr ?? place.nameFr });
+    }
   }
   for (const id of openIds) await runRadarWave(id, { silent: true });
   await db.insert(alerts).values([
@@ -524,6 +675,88 @@ export async function seedDemo() {
       caseId: openIds[2],
       payload: { bloodType: "B+", placeAr: "المركز الاستشفائي الجامعي وهران", placeFr: "CHU d'Oran" },
       createdAt: ago(1.2),
+    },
+    (() => {
+      const m = openCases.find((c) => c.t === "O+" && c.w === 31)!;
+      return {
+        userId: donor.id,
+        kind: "message" as const,
+        caseId: m.id,
+        payload: {
+          textAr: "أنا في الطريق، أصل خلال عشرين دقيقة إن شاء الله.",
+          textFr: "Je suis en route, j'arrive dans une vingtaine de minutes.",
+        },
+        createdAt: ago(1.6),
+      };
+    })(),
+    { userId: donor.id, kind: "donor_released", payload: {}, createdAt: ago(24 * 30) },
+    {
+      userId: donor.id,
+      kind: "broadcast",
+      payload: {
+        textAr: "نداء وطني: نحتاج متبرعين من كل الزمر هذا الأسبوع، خاصة O- و AB-.",
+        textFr: "Appel national : besoin de donneurs de tous les groupes cette semaine, surtout O- et AB-.",
+      },
+      createdAt: ago(5),
+    },
+    {
+      userId: family.id,
+      kind: "pledge_arrived",
+      caseId: openIds[2],
+      payload: { bloodType: "B+", placeAr: "المركز الاستشفائي الجامعي وهران", placeFr: "CHU d'Oran" },
+      createdAt: ago(0.4),
+    },
+    {
+      userId: family.id,
+      kind: "case_fulfilled",
+      payload: { bloodType: "O+", placeAr: "المركز الاستشفائي الجامعي وهران", placeFr: "CHU d'Oran" },
+      createdAt: ago(24 * 2),
+    },
+    (() => {
+      const m = openCases.find((c) => c.w === 22 && !c.v)!;
+      return {
+        userId: hospital.id,
+        kind: "case_to_verify" as const,
+        caseId: m.id,
+        payload: { bloodType: m.t, placeAr: m.pa, placeFr: m.p },
+        createdAt: ago(2),
+      };
+    })(),
+    (() => {
+      const m = openCases.find((c) => c.w === 31 && !c.v)!;
+      return {
+        userId: club.id,
+        kind: "case_to_verify" as const,
+        caseId: m.id,
+        payload: { bloodType: m.t, placeAr: m.pa, placeFr: m.p },
+        createdAt: ago(3),
+      };
+    })(),
+    {
+      userId: club.id,
+      kind: "org_approved",
+      payload: { orgAr: "نادي الحياة، جامعة وهران", orgFr: "Club El Hayat, Université d'Oran" },
+      createdAt: ago(24 * 40),
+    },
+  ]).onConflictDoNothing();
+  await db.insert(broadcasts).values([
+    {
+      messageAr: "نقص حاد في زمرتي O- و AB- بوهران. من يستطيع التبرع هذا الأسبوع فليتوجه إلى مركز نقل الدم.",
+      messageFr: "Pénurie sévère de O- et AB- à Oran. Les donneurs compatibles sont invités au centre de transfusion cette semaine.",
+      bloodType: "O-",
+      wilayaId: 31,
+      createdBy: admin.id,
+      expiresAt: new Date(now + 3 * DAY),
+      isDemo: true,
+    },
+    {
+      messageAr: "نداء وطني: حملات التبرع مفتوحة في كل الولايات. تبرع واحد قد ينقذ حياة كاملة.",
+      messageFr: "Appel national : collectes ouvertes dans toutes les wilayas. Un don peut sauver une vie entière.",
+      bloodType: null,
+      wilayaId: null,
+      createdBy: admin.id,
+      expiresAt: new Date(now + 6 * DAY),
+      isDemo: true,
     },
   ]);
 
@@ -547,23 +780,24 @@ export async function seedDemo() {
       targetDonors: target,
       isDemo: true,
     });
-    const [count, daysAgo] = c.past;
-    const [past] = await db
-      .insert(bloodDrives)
-      .values(make(startOfDay - daysAgo * DAY + 9 * HOUR, 60))
-      .returning();
-    await db.insert(driveRegistrations).values(
-      near.slice(0, count).map((d, k) => {
-        const at = new Date(past.startsAt.getTime() + k * 9 * 60_000);
-        return {
-          driveId: past.id,
-          donorId: d.id,
-          checkedInAt: at,
-          checkedInBy: past.createdBy,
-          donatedAt: k % 7 === 3 ? null : new Date(at.getTime() + 25 * 60_000),
-        };
-      }),
-    );
+    for (const [daysAgo, count] of c.past) {
+      const [past] = await db
+        .insert(bloodDrives)
+        .values(make(startOfDay - daysAgo * DAY + 9 * HOUR, 60))
+        .returning();
+      await db.insert(driveRegistrations).values(
+        near.slice(0, count).map((d, k) => {
+          const at = new Date(past.startsAt.getTime() + k * 9 * 60_000);
+          return {
+            driveId: past.id,
+            donorId: d.id,
+            checkedInAt: at,
+            checkedInBy: past.createdBy,
+            donatedAt: k % 7 === 3 ? null : new Date(at.getTime() + 25 * 60_000),
+          };
+        }),
+      );
+    }
     for (const [inDays, joined] of c.next) {
       const [next] = await db
         .insert(bloodDrives)
@@ -575,27 +809,34 @@ export async function seedDemo() {
     }
   }
 
-  /* one application waiting for review --------------------------------------- */
-  const applicant = donors.find((d) => d.wilayaId === 27)!;
+  /* applications waiting for review ---------------------------------------- */
   const proof = await asset("specimen-agrement.png");
-  const [proofFile] = await db
-    .insert(privateFiles)
-    .values({ ownerId: applicant.id, purpose: "org_proof", mime: "image/png", size: proof.length, bytes: proof })
-    .returning({ id: privateFiles.id });
-  await db.insert(organizations).values({
-    nameAr: "نادي الأمل، جامعة مستغانم",
-    nameFr: "Club El Amel, Université de Mostaganem",
-    orgType: "youth_club",
-    wilayaId: 27,
-    communeId: applicant.communeId,
-    address: "Campus Kharouba",
-    lat: applicant.lat!,
-    lng: applicant.lng!,
-    proofFileId: proofFile.id,
-    appliedBy: applicant.id,
-    isDemo: true,
-    applicantNote: "ننظّم حملتين في السنة مع مركز نقل الدم بمستغانم منذ 2022.",
-  });
+  const applicants: [string, string, number, string][] = [
+    ["نادي الأمل، جامعة مستغانم", "Club El Amel, Université de Mostaganem", 27, "ننظّم حملتين في السنة مع مركز نقل الدم بمستغانم منذ 2022."],
+    ["جمعية سواعد الخير، تيبازة", "Association Sawaaid El Kheir, Tipaza", 42, "نرافق حملات التبرع المدرسية كل ثلاثاء منذ 2023."],
+    ["نادي الإحسان، كلية الطب، الجزائر", "Club El Ihsane, Faculté de médecine d'Alger", 16, "طلبة الطب ينظمون حملة كل فصل دراسي بالتنسيق مع CTS."],
+  ];
+  for (const [nameAr, nameFr, wilayaId, applicantNote] of applicants) {
+    const applicant = donors.find((d) => d.wilayaId === wilayaId)!;
+    const [proofFile] = await db
+      .insert(privateFiles)
+      .values({ ownerId: applicant.id, purpose: "org_proof", mime: "image/png", size: proof.length, bytes: proof })
+      .returning({ id: privateFiles.id });
+    await db.insert(organizations).values({
+      nameAr,
+      nameFr,
+      orgType: "youth_club",
+      wilayaId,
+      communeId: applicant.communeId,
+      address: nameFr.split(", ")[1] ?? "",
+      lat: applicant.lat!,
+      lng: applicant.lng!,
+      proofFileId: proofFile.id,
+      appliedBy: applicant.id,
+      isDemo: true,
+      applicantNote,
+    });
+  }
   await setSetting("demo_anchor", new Date().toISOString());
 }
 

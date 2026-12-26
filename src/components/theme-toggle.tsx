@@ -43,7 +43,7 @@ export function ThemeToggle({ label }: { label: string }) {
       aria-label={label}
       aria-pressed={dark}
       title={label}
-      className="relative grid size-11 place-items-center overflow-hidden rounded-xl text-ink-2 transition-colors duration-200 hover:bg-rose hover:text-ink"
+      className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl text-ink-2 transition-colors duration-200 hover:bg-rose hover:text-ink"
     >
       <Sun
         className={`size-[20px] transition-all duration-300 ${dark ? "-translate-y-6 rotate-90 opacity-0" : "translate-y-0 rotate-0 opacity-100"}`}

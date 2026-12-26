@@ -39,16 +39,16 @@ const copy = {
     check: "Un doute ? Cinq questions suffisent",
   },
   en: {
-    back: "Toutes les collectes",
-    by: "Organisée par",
-    from: "de",
-    to: "à",
-    joined: (n: string, of: number) => `Déjà ${n}. Objectif : ${of}.`,
-    first: (of: number) => `Soyez le premier inscrit. Objectif : ${of}.`,
-    route: "Itinéraire",
-    prepare: "Avant de venir",
-    tips: ["Dormez bien, mangez léger, buvez de l'eau", "Prenez votre pièce d'identité", "Portez une manche facile à relever"],
-    check: "Un doute ? Cinq questions suffisent",
+    back: "All drives",
+    by: "Organized by",
+    from: "from",
+    to: "to",
+    joined: (n: string, of: number) => `${n} so far. Goal: ${of}.`,
+    first: (of: number) => `Be the first to register. Goal: ${of}.`,
+    route: "Directions",
+    prepare: "Before you come",
+    tips: ["Sleep well, eat light, drink water", "Bring your ID", "Wear a sleeve that is easy to roll up"],
+    check: "Not sure? Five questions are enough",
   }
 };
 type Props = { params: Promise<{ locale: string; id: string }> };

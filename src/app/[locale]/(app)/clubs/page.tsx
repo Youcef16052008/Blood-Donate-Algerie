@@ -28,14 +28,14 @@ const copy = {
     cta: "Inscrire notre équipe",
   },
   en: {
-    title: "Les clubs qui comptent",
-    lead: "Le classement se calcule à partir des billets scannés en collecte et des cas vérifiés sur les 30 derniers jours.",
-    donated: "Dons",
-    welcomed: "Donneurs accueillis",
-    verified: "Cas vérifiés",
-    team: "Équipe",
-    join: "Ajoutez votre club au classement",
-    cta: "Inscrire notre équipe",
+    title: "Clubs that count",
+    lead: "The leaderboard is computed from tickets scanned at drives and cases verified over the last 30 days.",
+    donated: "Donations",
+    welcomed: "Donors welcomed",
+    verified: "Cases verified",
+    team: "Team",
+    join: "Add your club to the leaderboard",
+    cta: "Register our team",
   }
 };
 type Props = { params: Promise<{ locale: string }> };
