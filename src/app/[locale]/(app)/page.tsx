@@ -1,4 +1,4 @@
-import { Droplets, ShieldCheck, Users } from "lucide-react";
+import { Check, Droplets, ShieldCheck, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,10 +24,14 @@ const copy = {
     lead: "أول منصة جزائرية تربط المتبرعين، النوادي الموثقة ومراكز حقن الدم (CTS) عبر 69 ولاية. إشعارات سريعة، خصوصية تامة، وتخدم حتى بلا أنترنت.",
     seeUrgent: "شوف الحالات المستعجلة قريب منك",
     register: "سجّل كمتبرّع",
-    need: "+ نشر حالة مستعجلة",
+    need: "انشر حالة مستعجلة",
     live: (cases: number, wilayas: number, missing: number) =>
       `الآن: ${common.ar.cases(cases)} في ${arPlural(wilayas, "ولاية واحدة", "ولايتين", "ولايات", "ولاية")}، ${missing ? `ينقصها ${common.ar.bags(missing)}` : "وكل أكياسها مغطّاة"}.`,
     heroAlt: "متبرّع مرتاح على كرسي التبرّع يبتسم، وبجانبه ممرضة مبتسمة تدوّن ملاحظاتها",
+    needIntro: "قريبك يحتاج الدم؟",
+    liveShort: "حالات مفتوحة الآن",
+    finderTitle: "ابحث عن الحالات حسب زمرتك وولايتك",
+    drivesEmpty: "لا حملات معلنة حاليًا.",
     urgent: "ينتظرون الآن",
     mine: "يناسبهم دمك، الأقرب أولًا",
     all: "كل الحالات المفتوحة",
@@ -50,7 +54,7 @@ const copy = {
     trustVerified: "أكّدها مستشفى أو نادٍ معتمد بعد قراءة وصفة الدم. كيسها ممتلئ اللون.",
     trustCommunity: "نشرها شخص عادي ولم تُؤكَّد بعد. كيسها مفرّغ اللون، ولا يتجاوز تنبيهها 15 كم.",
     phone: "رقم هاتفك لا يظهر لأي عائلة أو متبرّع. أنت من يقرّر أن يتصل أو يراسل.",
-    seasonTitle: { ramadan: "الليلة بعد التراويح، المراكز مفتوحة", other: "في رمضان، نتبرّع بعد التراويح" },
+    seasonTitle: { ramadan: "الليلة بعد التراويح، المراكز مفتوحة", other: "في رمضان، نتبرّع بعد التراويح", summer: "في الصيف، المتبرّعون قلال والحاجة تكبر" },
     seasonBody: {
       ramadan: "انتقلت مواعيد المراكز إلى توقيت رمضان. تبرّع بعد الإفطار بساعتين، واشرب الكثير من الماء.",
       other:
@@ -80,10 +84,14 @@ const copy = {
     lead: "La plateforme algérienne reliant donneurs, clubs vérifiés et banques CTS sur 69 wilayas. Alertes rapides, vie privée protégée, même hors-ligne.",
     seeUrgent: "Voir les urgences près de moi",
     register: "S'inscrire comme donneur",
-    need: "+ Publier une urgence",
+    need: "Publiez une urgence",
     live: (cases: number, wilayas: number, missing: number) =>
       `En ce moment : ${cases} cas ouvert${cases > 1 ? "s" : ""} dans ${frPlural(wilayas, "wilaya", "wilayas")}, ${missing ? `il manque ${common.fr.bags(missing)}` : "toutes les poches sont couvertes"}.`,
     heroAlt: "Un donneur détendu sourit dans son fauteuil, à côté d'une infirmière souriante qui prend des notes",
+    needIntro: "Un proche a besoin de sang ?",
+    liveShort: "cas ouverts maintenant",
+    finderTitle: "Trouver les cas selon votre groupe et votre wilaya",
+    drivesEmpty: "Aucune collecte annoncée pour le moment.",
     urgent: "Ils attendent maintenant",
     mine: "Votre sang leur convient, du plus proche au plus loin",
     all: "Tous les cas ouverts",
@@ -109,6 +117,7 @@ const copy = {
     seasonTitle: {
       ramadan: "Ce soir après les Tarawih, les centres sont ouverts",
       other: "Pendant le Ramadan, on donne après les Tarawih",
+      summer: "En été, les donneurs se font rares",
     },
     seasonBody: {
       ramadan: "Les centres sont passés aux horaires du Ramadan. Donnez deux heures après la rupture du jeûne et buvez beaucoup d'eau.",
@@ -141,10 +150,14 @@ const copy = {
     lead: "Algeria's trusted network connecting donors, verified clubs, and CTS blood banks across 69 wilayas. Fast alerts, full privacy, works offline.",
     seeUrgent: "See urgent cases nearby",
     register: "Register as a donor",
-    need: "+ Post urgent need",
+    need: "Post an urgent need",
     live: (cases: number, wilayas: number, missing: number) =>
       `Right now: ${cases} open case${cases === 1 ? "" : "s"} across ${wilayas} wilaya${wilayas === 1 ? "" : "s"}, ${missing ? `${common.en.bags(missing)} still needed` : "every bag is covered"}.`,
     heroAlt: "A relaxed donor smiling in a donation chair beside a smiling nurse taking notes",
+    needIntro: "A loved one needs blood?",
+    liveShort: "open cases right now",
+    finderTitle: "Find cases by your blood type and wilaya",
+    drivesEmpty: "No drives announced right now.",
     urgent: "Waiting right now",
     mine: "Your blood type can help, closest first",
     all: "All open cases",
@@ -167,7 +180,7 @@ const copy = {
     trustVerified: "Confirmed by a hospital or approved club after reading the prescription. Its bag is full.",
     trustCommunity: "Posted by a member of the public and not yet confirmed. Its bag is empty and alerts stay within 15 km.",
     phone: "Neither families nor donors see your phone number. You choose whether to call or message.",
-    seasonTitle: { ramadan: "Tonight after Tarawih, centres are open", other: "During Ramadan, donate after Tarawih" },
+    seasonTitle: { ramadan: "Tonight after Tarawih, centres are open", other: "During Ramadan, donate after Tarawih", summer: "In summer, donors are scarce" },
     seasonBody: {
       ramadan: "Centres have switched to Ramadan hours. Donate two hours after iftar and drink plenty of water.",
       other: "From the first night of Ramadan, centre hours automatically move to after Tarawih. In summer, when donors are scarce, the alert radar expands twice as fast.",
@@ -228,12 +241,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      <section className="wrap grid items-center gap-x-10 gap-y-5 pb-10 pt-4 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:pb-14 lg:pt-10">
-        <HeroMedia alt={t.heroAlt} />
-        <div className="max-lg:-order-1">
-          <h1 className="text-[2.15rem] sm:text-5xl xl:text-[3.9rem]">{t.h1}</h1>
-          <p className="mt-3 max-w-xl text-lg text-ink-2 lg:mt-5 lg:text-xl">{t.lead}</p>
-          <div className="mt-5 flex flex-wrap gap-3 lg:mt-7">
+      {/* Hero: one promise, two actions, the live count up top */}
+      <section className="wrap grid items-center gap-10 pb-14 pt-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-20 lg:pt-12">
+        <div className="min-w-0">
+          {total > 0 && (
+            <p className="inline-flex items-center gap-2.5 rounded-full bg-rose px-4 py-1.5 text-sm font-semibold text-crimson-deep">
+              <span className="relative flex size-2.5">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-crimson opacity-60" />
+                <span className="relative inline-flex size-2.5 rounded-full bg-crimson" />
+              </span>
+              {t.live(total, stats.length, missing)}
+            </p>
+          )}
+          <h1 className="mt-5 text-4xl leading-[1.08] sm:text-5xl xl:text-6xl">{t.h1}</h1>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">{t.lead}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link href={`/${locale}/urgent`} className="btn btn-primary btn-lg">
               <Droplets className="size-5" aria-hidden="true" />
               {t.seeUrgent}
@@ -247,45 +269,50 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {t.register}
             </Link>
           </div>
-          <div className="mt-5 lg:mt-8">
-            <Finder wilayas={wilayas} />
-          </div>
-          <p className="mt-4">
-            <Link href={`/${locale}/urgent/new`} className="link">
+          <p className="mt-4 text-ink-2">
+            {t.needIntro}{" "}
+            <Link href={`/${locale}/urgent/new`} className="link font-semibold">
               {t.need}
             </Link>
           </p>
-          {total > 0 && <p className="mt-5 text-ink-2">{t.live(total, stats.length, missing)}</p>}
         </div>
+        <HeroMedia alt={t.heroAlt} chip={total > 0 ? `${total} — ${t.liveShort}` : undefined} />
       </section>
 
-      <section className="wrap grid gap-x-16 gap-y-14 pt-6 lg:grid-cols-[minmax(0,1fr)_25rem]">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-2 border-ink pb-3">
-            <h2 className="text-2xl sm:text-3xl">{personal ? t.mine : t.urgent}</h2>
-            <Link href={`/${locale}/urgent`} className="link">
-              {t.all}
-            </Link>
-          </div>
-          {cases.length ? (
-            <ul className="divide-y divide-line">
-              {cases.map(({ x, km }) => (
-                <CaseRow key={x.id} c={x} km={km} />
-              ))}
-            </ul>
-          ) : (
-            <div className="mt-6">
-              <Empty title={t.calm} body={t.calmBody}>
-                <Link href={`/${locale}/me`} className="btn btn-teal">
-                  {t.calmCta}
-                </Link>
-              </Empty>
-            </div>
-          )}
+      {/* Urgencies: the type/wilaya search sits right above the live list */}
+      <section className="wrap pb-16 lg:pb-24">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-2 border-ink pb-3">
+          <h2 className="text-2xl sm:text-3xl">{personal ? t.mine : t.urgent}</h2>
+          <Link href={`/${locale}/urgent`} className="link">
+            {t.all}
+          </Link>
         </div>
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className="text-2xl">{t.board}</h2>
-          <p className="mb-5 mt-1 text-ink-2">{t.boardBody}</p>
+        <div className="mt-6 rounded-3xl bg-rose p-5 sm:p-6">
+          <h3 className="font-semibold">{t.finderTitle}</h3>
+          <Finder wilayas={wilayas} />
+        </div>
+        {cases.length ? (
+          <ul className="divide-y divide-line">
+            {cases.map(({ x, km }) => (
+              <CaseRow key={x.id} c={x} km={km} />
+            ))}
+          </ul>
+        ) : (
+          <div className="mt-6">
+            <Empty title={t.calm} body={t.calmBody}>
+              <Link href={`/${locale}/me`} className="btn btn-teal">
+                {t.calmCta}
+              </Link>
+            </Empty>
+          </div>
+        )}
+      </section>
+
+      {/* The 69 wilayas, full width and calm */}
+      <section className="wrap pb-16 lg:pb-24">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-2xl sm:text-3xl">{t.board}</h2>
+          <p className="mb-5 mt-1.5 max-w-xl text-ink-2">{t.boardBody}</p>
           <WilayaBoard
             wilayas={wilayas}
             tiles={tiles}
@@ -299,21 +326,22 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      <section className="mt-20 bg-rose py-16 lg:mt-28 lg:py-20">
+      {/* How it works, then who stands behind a case */}
+      <section className="bg-rose py-14 lg:py-20">
         <div className="wrap">
           <h2 className="max-w-2xl text-3xl sm:text-4xl">{t.how}</h2>
-          <ol className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-9 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
             {t.steps.map(([title, body], i) => (
               <li key={title} className="flex gap-5 lg:block">
-                <Bag fill={[0.08, 0.35, 0.65, 1][i]} width={64} />
-                <div className="lg:mt-5">
+                <Bag fill={[0.08, 0.35, 0.65, 1][i]} width={56} />
+                <div className="lg:mt-4">
                   <h3 className="text-lg">{title}</h3>
                   <p className="mt-1.5 text-ink-2">{body}</p>
                 </div>
               </li>
             ))}
           </ol>
-          <div className="mt-14 grid gap-x-10 gap-y-6 border-t border-rose-2 pt-9 lg:grid-cols-[1fr_1.25fr_1.25fr]">
+          <div className="mt-12 grid gap-x-10 gap-y-6 border-t border-rose-2 pt-8 lg:grid-cols-[1fr_1.25fr_1.25fr]">
             <div>
               <h3 className="text-xl">{t.trust}</h3>
               <p className="mt-2 text-ink-2">{t.phone}</p>
@@ -336,113 +364,118 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      <section className="overflow-hidden bg-[#084953] text-white">
-        <div className="mx-auto grid max-w-[100rem] lg:grid-cols-[1fr_1.15fr]">
-          <div className="flex flex-col justify-center px-[clamp(1rem,4vw,2.5rem)] py-14 lg:py-20 lg:ps-[max(2.5rem,calc((100vw-75rem)/2+2.5rem))] lg:pe-14">
-            <h2 className="text-3xl sm:text-4xl">{ramadan ? t.seasonTitle.ramadan : t.seasonTitle.other}</h2>
-            <p className="mt-5 max-w-lg text-lg text-mint">
-              {season === "summer" ? t.seasonBody.summer : ramadan ? t.seasonBody.ramadan : t.seasonBody.other}
-            </p>
-            <div className="mt-8">
-              <Link href={`/${locale}/centres`} className="btn btn-lg bg-white text-teal-deep hover:bg-mint">
-                {t.seasonCta}
-              </Link>
-            </div>
-          </div>
-          <Image
-            src="/art/ramadan.webp"
-            alt={t.seasonAlt}
-            width={1700}
-            height={1124}
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            className="size-full min-h-72 object-cover"
-          />
-        </div>
-      </section>
-
-      <section className="wrap grid items-center gap-x-20 gap-y-8 pt-20 lg:grid-cols-[1.1fr_1fr] lg:pt-28">
-        <div>
-          <h2 className="text-3xl sm:text-4xl">{t.ready}</h2>
-          <p className="mt-3 text-lg text-ink-2">{t.readyBody}</p>
-          <ul className="mt-6 divide-y divide-line border-y border-line text-lg font-medium">
-            {t.rules.map((r) => (
-              <li key={r} className="py-3.5">
-                {r}
-              </li>
-            ))}
-          </ul>
-          <Link href={`/${locale}/eligibility`} className="btn btn-teal btn-lg mt-7">
-            {t.readyCta}
-          </Link>
-        </div>
-        <div className="max-lg:order-first">
+      {/* Act: check you can give, join a drive — side by side */}
+      <section className="wrap grid gap-12 py-16 lg:grid-cols-2 lg:py-20">
+        <div className="min-w-0">
           <Image
             src="/images/ready-donor.jpg"
             alt={t.readyAlt}
             width={1200}
             height={1200}
-            sizes="(min-width: 1024px) 480px, 92vw"
-            className="mx-auto aspect-[4/5] w-full max-w-md rounded-[2rem] object-cover shadow-lift ring-1 ring-black/5"
+            sizes="(min-width: 1024px) 600px, 92vw"
+            className="aspect-[16/9] w-full rounded-3xl object-cover shadow-card ring-1 ring-black/5"
           />
+          <h2 className="mt-6 text-2xl sm:text-3xl">{t.ready}</h2>
+          <p className="mt-2 text-ink-2">{t.readyBody}</p>
+          <ul className="mt-5 space-y-3">
+            {t.rules.map((r) => (
+              <li key={r} className="flex items-start gap-3">
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-mint text-teal">
+                  <Check className="size-4" aria-hidden="true" />
+                </span>
+                <span className="font-medium">{r}</span>
+              </li>
+            ))}
+          </ul>
+          <Link href={`/${locale}/eligibility`} className="btn btn-teal btn-lg mt-6">
+            {t.readyCta}
+          </Link>
         </div>
-      </section>
-
-      {drives.length > 0 && (
-        <section className="wrap grid gap-x-16 gap-y-12 pt-20 lg:grid-cols-[1.25fr_1fr] lg:pt-28">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6 border-b-2 border-ink pb-3">
-              <h2 className="text-2xl sm:text-3xl">{t.drives}</h2>
-              <Link href={`/${locale}/drives`} className="link">
-                {t.drivesAll}
-              </Link>
-            </div>
+        <div className="min-w-0">
+          <Image
+            src="/images/drive-algiers.jpg"
+            alt={t.drivesAlt}
+            width={1500}
+            height={992}
+            sizes="(min-width: 1024px) 600px, 92vw"
+            className="aspect-[16/9] w-full rounded-3xl object-cover shadow-card ring-1 ring-black/5"
+          />
+          <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6">
+            <h2 className="text-2xl sm:text-3xl">{t.drives}</h2>
+            <Link href={`/${locale}/drives`} className="link">
+              {t.drivesAll}
+            </Link>
+          </div>
+          {drives.length ? (
             <ul className="divide-y divide-line">
               {drives.map((d) => (
                 <DriveCard key={d.id} d={d} locale={locale} />
               ))}
             </ul>
-          </div>
-          <div className="min-w-0">
-            <Image
-              src="/images/drive-algiers.jpg"
-              alt={t.drivesAlt}
-              width={1500}
-              height={992}
-              sizes="(min-width: 1024px) 480px, 92vw"
-              className="w-full rounded-[1.75rem] shadow-card ring-1 ring-black/5"
-            />
-            <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6">
-              <h2 className="text-xl">
-                {t.clubs} <span className="font-sans text-base font-normal text-ink-3">{t.clubsBody}</span>
-              </h2>
-              <Link href={`/${locale}/clubs`} className="link">
-                {t.clubsAll}
-              </Link>
+          ) : (
+            <p className="mt-4 text-ink-2">{t.drivesEmpty}</p>
+          )}
+        </div>
+      </section>
+
+      {/* Season band — only when the season makes it relevant */}
+      {season !== "normal" && (
+        <section className="overflow-hidden bg-[#084953] text-white">
+          <div className="mx-auto grid max-w-[100rem] items-center lg:grid-cols-[1fr_1.15fr]">
+            <div className="px-[clamp(1rem,4vw,2.5rem)] py-12 lg:py-16 lg:ps-[max(2.5rem,calc((100vw-75rem)/2+2.5rem))] lg:pe-14">
+              <h2 className="text-3xl sm:text-4xl">{ramadan ? t.seasonTitle.ramadan : t.seasonTitle.summer}</h2>
+              <p className="mt-4 max-w-lg text-lg text-mint">{ramadan ? t.seasonBody.ramadan : t.seasonBody.summer}</p>
+              <div className="mt-7">
+                <Link href={`/${locale}/centres`} className="btn btn-lg bg-white text-teal-deep hover:bg-mint">
+                  {t.seasonCta}
+                </Link>
+              </div>
             </div>
-            <ol className="mt-2 divide-y divide-line">
-              {clubs.slice(0, 3).map((club, i) => (
-                <li key={club.id} className="flex items-center gap-4 py-3">
-                  <span className="num w-6 text-xl font-bold text-crimson">{i + 1}</span>
-                  <span className="me-auto min-w-0 truncate font-medium">{pick(locale, club.name_ar, club.name_fr)}</span>
-                  <span className="shrink-0 text-ink-2">
-                    <bdi className="num font-bold text-ink">{club.donated}</bdi> {t.donated}
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <Image
+              src="/art/ramadan.webp"
+              alt={t.seasonAlt}
+              width={1700}
+              height={1124}
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="size-full h-64 object-cover lg:h-80"
+            />
           </div>
         </section>
       )}
 
-      <section className="wrap pt-20 lg:pt-28">
-        <div className="flex flex-col items-start gap-6 rounded-[2rem] bg-mint p-7 sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:gap-14">
-          <div>
+      {/* Clubs doing the work + invite for teams, one closing band */}
+      <section className="wrap py-16 lg:py-20">
+        <div className="grid gap-10 rounded-[2rem] bg-mint p-7 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
+          {clubs.length > 0 && (
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+                <h2 className="text-xl">
+                  {t.clubs} <span className="font-sans text-base font-normal text-ink-3">{t.clubsBody}</span>
+                </h2>
+                <Link href={`/${locale}/clubs`} className="link">
+                  {t.clubsAll}
+                </Link>
+              </div>
+              <ol className="mt-2 divide-y divide-line">
+                {clubs.slice(0, 3).map((club, i) => (
+                  <li key={club.id} className="flex items-center gap-4 py-3">
+                    <span className="num w-6 text-xl font-bold text-crimson">{i + 1}</span>
+                    <span className="me-auto min-w-0 truncate font-medium">{pick(locale, club.name_ar, club.name_fr)}</span>
+                    <span className="shrink-0 text-ink-2">
+                      <bdi className="num font-bold text-ink">{club.donated}</bdi> {t.donated}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          <div className={clubs.length ? "" : "lg:col-span-2"}>
             <h2 className="max-w-2xl text-2xl sm:text-3xl">{t.join}</h2>
             <p className="mt-3 max-w-2xl text-lg text-ink-2">{t.joinBody}</p>
+            <Link href={`/${locale}/join`} className="btn btn-teal btn-lg mt-6">
+              {t.joinCta}
+            </Link>
           </div>
-          <Link href={`/${locale}/join`} className="btn btn-teal btn-lg shrink-0">
-            {t.joinCta}
-          </Link>
         </div>
       </section>
     </>
