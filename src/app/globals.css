@@ -267,7 +267,7 @@
 /* Dark mode surface overrides for existing utility-heavy components */
 .dark body { background: var(--bg-canvas); color: var(--text-primary); }
 .dark .bg-white { background-color: var(--bg-surface) !important; }
-.dark .bg-rose, .dark .bg-rose/30 { background-color: var(--bg-surface-soft) !important; }
+.dark .bg-rose, .dark .bg-rose\/30, .dark .bg-rose\/50 { background-color: var(--bg-surface-soft) !important; }
 .dark .bg-mint { background-color: var(--brand-teal-soft) !important; }
 .dark .bg-honey-soft { background-color: #2a2315 !important; }
 .dark .border-line { border-color: var(--border-subtle) !important; }
