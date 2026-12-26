@@ -73,44 +73,44 @@ const copy = {
     law: "Ces règles suivent la loi 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, modifiée par la loi 25-11. Le traitement de données de santé à l'échelle nationale exige une autorisation préalable de l'ANPDP, à obtenir avant tout lancement réel.",
   },
   en: {
-    title: "Vie privée et droits",
-    lead: "Un groupe sanguin est une donnée de santé sensible. Voici ce que nous gardons, qui le voit, et comment garder la main.",
+    title: "Privacy and your rights",
+    lead: "A blood type is sensitive health data. Here is what we keep, who sees it, and how you stay in control.",
     parts: [
       [
-        "Ce que nous gardons",
+        "What we keep",
         [
-          "Votre numéro, uniquement pour vous connecter",
-          "Votre nom, groupe, sexe, commune et date du dernier don",
-          "Vos demandes, vos messages et les bons de sang que vous joignez",
+          "Your number, only to sign you in",
+          "Your name, blood type, sex, commune and last donation date",
+          "Your requests, your messages and the blood slips you attach",
         ],
       ],
       [
-        "Qui le voit",
+        "Who sees it",
         [
-          "Votre numéro n'apparaît dans aucune liste, ni aux donneurs ni aux familles",
-          "L'hôpital et la famille voient votre prénom et votre groupe une fois que vous êtes en route",
-          "Le numéro de la famille n'est donné qu'à un donneur engagé et à l'équipe qui vérifie le cas, et chaque accès est journalisé",
-          "Les bons s'ouvrent par un lien de cinq minutes, réservé à une équipe vérifiée de votre wilaya",
+          "Your number never appears in any list, for donors or families",
+          "The hospital and the family see your first name and blood type once you are on your way",
+          "The family's number is given only to a committed donor and the team verifying the case, and every access is logged",
+          "Blood slips open through a five-minute link, reserved for a verified team in your wilaya",
         ],
       ],
       [
-        "Ce que nous ne faisons pas",
+        "What we never do",
         [
-          "Aucune vente de données, aucune publicité",
-          "Aucun suivi de position : la commune choisie nous suffit",
-          "Vos réponses au test d'aptitude ne quittent pas votre téléphone",
+          "No sale of data, no advertising",
+          "No location tracking: your chosen commune is enough for us",
+          "Your eligibility quiz answers never leave your phone",
         ],
       ],
       [
-        "Vos droits",
+        "Your rights",
         [
-          "Téléchargez toutes vos données en un fichier depuis votre compte",
-          "Corrigez vos informations ou coupez les alertes quand vous voulez",
-          "Supprimez votre compte d'un geste : demandes et messages disparaissent avec lui",
+          "Download all your data in one file from your account",
+          "Correct your information or turn off alerts whenever you want",
+          "Delete your account in one tap: requests and messages disappear with it",
         ],
       ],
     ],
-    law: "Ces règles suivent la loi 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, modifiée par la loi 25-11. Le traitement de données de santé à l'échelle nationale exige une autorisation préalable de l'ANPDP, à obtenir avant tout lancement réel.",
+    law: "These rules follow Law 18-07 on the protection of individuals in the processing of personal data, amended by Law 25-11. Processing health data at national scale requires prior ANPDP authorization, to be obtained before any real launch.",
   }
 };
 type Props = { params: Promise<{ locale: string }> };

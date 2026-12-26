@@ -17,10 +17,10 @@ const copy = {
     send: "Envoyer",
   },
   en: {
-    empty: "Aucun message. Dites-leur quand vous arrivez.",
-    emptyOwner: "Aucun message. Dites-lui où vous trouver.",
-    placeholder: "Votre message",
-    send: "Envoyer",
+    empty: "No messages yet. Tell them when you arrive.",
+    emptyOwner: "No messages yet. Tell them where to find you.",
+    placeholder: "Your message",
+    send: "Send",
   }
 };
 

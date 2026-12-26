@@ -14,9 +14,9 @@ const copy = {
     edit: "Modifier mon compte",
   },
   en: {
-    first: "Bienvenue",
-    lead: "Quatre informations suffisent pour vous relier à ceux qui ont besoin de votre groupe.",
-    edit: "Modifier mon compte",
+    first: "Welcome",
+    lead: "Four details are enough to connect you with people who need your blood type.",
+    edit: "Edit my account",
   }
 };
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

@@ -16,8 +16,8 @@ const copy = {
     lead: "Clubs, associations et hôpitaux donnent sa crédibilité à chaque cas. Nous examinons chaque demande à la main avant d'ouvrir les accès.",
   },
   en: {
-    title: "Devenir une équipe vérifiée",
-    lead: "Clubs, associations et hôpitaux donnent sa crédibilité à chaque cas. Nous examinons chaque demande à la main avant d'ouvrir les accès.",
+    title: "Become a verified team",
+    lead: "Clubs, associations and hospitals bring credibility to every case. We review each application by hand before opening access.",
   }
 };
 type Props = { params: Promise<{ locale: string }> };

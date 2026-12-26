@@ -29,14 +29,14 @@ const copy = {
     alt: "Des bénévoles d'un club universitaire accueillent les donneurs devant une tente et un camion de collecte",
   },
   en: {
-    title: "Collectes de sang",
-    lead: "Réservez votre place, gardez le code sur votre téléphone, évitez la file.",
-    none: "Aucune collecte annoncée",
-    noneBody: "Les clubs et associations vérifiés publient leurs collectes ici. Vous en organisez une ?",
-    join: "Inscrire notre équipe",
-    host: "Vous organisez une collecte ?",
-    hostBody: "Les équipes vérifiées publient leurs collectes et enregistrent les arrivées en scannant les codes, même sans réseau.",
-    alt: "Des bénévoles d'un club universitaire accueillent les donneurs devant une tente et un camion de collecte",
+    title: "Blood drives",
+    lead: "Book your spot, keep the code on your phone, skip the line.",
+    none: "No drive announced",
+    noneBody: "Verified clubs and associations publish their drives here. Are you organizing one?",
+    join: "Register our team",
+    host: "Are you organizing a drive?",
+    hostBody: "Verified teams publish their drives and record arrivals by scanning codes, even without a network.",
+    alt: "Volunteers from a university club welcome donors in front of a tent and a collection truck",
   }
 };
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

@@ -30,14 +30,14 @@ const copy = {
     error: "Impossible d'enregistrer ce code. Vérifiez le réseau ou vos droits.",
   },
   en: {
-    arrived: "Enregistrer l'arrivée",
-    donated: "Confirmer le don",
-    confirmArrived: "Confirmer l'arrivée en un geste",
-    confirmDonated: "Confirmer le don en un geste",
-    welcome: "Bienvenue",
-    already: "Cette étape était déjà enregistrée.",
-    saved: "Action enregistrée sur le téléphone, envoyée dès le retour du réseau.",
-    error: "Impossible d'enregistrer ce code. Vérifiez le réseau ou vos droits.",
+    arrived: "Record arrival",
+    donated: "Confirm donation",
+    confirmArrived: "Confirm arrival in one tap",
+    confirmDonated: "Confirm the donation in one tap",
+    welcome: "Welcome",
+    already: "This step was already recorded.",
+    saved: "Action saved on your phone, sent as soon as the network returns.",
+    error: "Could not record this code. Check your connection or your permissions.",
   }
 };
 

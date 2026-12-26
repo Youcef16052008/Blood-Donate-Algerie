@@ -14,8 +14,8 @@ const copy = {
     lead: "Remplissez ce que vous savez. Le formulaire marche même sans internet : la demande part dès le retour du réseau.",
   },
   en: {
-    title: "Demander du sang pour un patient",
-    lead: "Remplissez ce que vous savez. Le formulaire marche même sans internet : la demande part dès le retour du réseau.",
+    title: "Request blood for a patient",
+    lead: "Fill in what you know. The form works even without internet: the request is sent as soon as the network returns.",
   }
 };
 

@@ -6,7 +6,7 @@ import { isLocale } from "@/lib/locale";
 const copy = {
   ar: { title: "هل يمكنني التبرّع بالدم؟", lead: "خمسة أسئلة، 30 ثانية. إجاباتك تبقى على هاتفك ولا تُرسل إلى أحد." },
   fr: { title: "Puis-je donner mon sang ?", lead: "Cinq questions, 30 secondes. Vos réponses restent sur votre téléphone." },
-  en: { title: "Puis-je donner mon sang ?", lead: "Cinq questions, 30 secondes. Vos réponses restent sur votre téléphone." }
+  en: { title: "Can I donate blood?", lead: "Five questions, 30 seconds. Your answers stay on your phone." }
 };
 type Props = { params: Promise<{ locale: string }> };
 

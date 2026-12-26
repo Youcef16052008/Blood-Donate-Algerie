@@ -26,11 +26,11 @@ const copy = {
     freed: "La poche est de nouveau disponible.",
   },
   en: {
-    gave: "A donné",
-    absent: "Pas venu",
+    gave: "Donated",
+    absent: "Did not come",
     message: "Message",
-    thanks: "Don enregistré. Les alertes du donneur sont en pause.",
-    freed: "La poche est de nouveau disponible.",
+    thanks: "Donation recorded. The donor's alerts are now paused.",
+    freed: "The bag is available again.",
   }
 };
 

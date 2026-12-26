@@ -14,8 +14,8 @@ const copy = {
     lead: "Où donner dans chaque wilaya, quand, et ce qui manque. La couleur d'une case indique son stock.",
   },
   en: {
-    title: "Centres de sang et hôpitaux",
-    lead: "Où donner dans chaque wilaya, quand, et ce qui manque. La couleur d'une case indique son stock.",
+    title: "Blood centres and hospitals",
+    lead: "Where to donate in each wilaya, when, and what is running low. A tile's color shows its stock level.",
   }
 };
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

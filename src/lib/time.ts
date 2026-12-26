@@ -40,7 +40,7 @@ function span(ms: number, locale: Locale) {
   const min = Math.max(1, Math.round(ms / 60_000));
   if (min < 60) return locale === "ar" ? `${min} د` : `${min} min`;
   const h = Math.round(min / 60);
-  if (h < 48) return locale === "ar" ? `${h} سا` : `${h} h`;
+  if (h < 48) return locale === "ar" ? `${h} سا` : locale === "en" ? `${h}h` : `${h} h`;
   const days = Math.round(h / 24);
   if (locale === "fr") return `${days} j`;
   if (locale === "en") return `${days} d`;
