@@ -40,7 +40,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ locale:
       scope: "/",
       display: "standalone",
       background_color: "#ffffff",
-      theme_color: "#C93756",
+      theme_color: "#C8102E",
       categories: ["health", "medical"],
       icons: [
         { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

@@ -35,7 +35,7 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
               padding: "0 24px",
               border: 0,
               borderRadius: 14,
-              background: "#c93756",
+              background: "#c8102e",
               color: "#fff",
               fontSize: 17,
               fontWeight: 600,

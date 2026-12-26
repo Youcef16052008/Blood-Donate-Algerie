@@ -420,7 +420,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* Season band — only when the season makes it relevant */}
       {season !== "normal" && (
-        <section className="overflow-hidden bg-[#084953] text-white">
+        <section className="overflow-hidden bg-[#30060f] text-white">
           <div className="mx-auto grid max-w-[100rem] items-center lg:grid-cols-[1fr_1.15fr]">
             <div className="px-[clamp(1rem,4vw,2.5rem)] py-12 lg:py-16 lg:ps-[max(2.5rem,calc((100vw-75rem)/2+2.5rem))] lg:pe-14">
               <h2 className="text-3xl sm:text-4xl">{ramadan ? t.seasonTitle.ramadan : t.seasonTitle.summer}</h2>

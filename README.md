@@ -46,6 +46,7 @@ Sign-in is passwordless and needs no SMS provider: registration (`POST /api/auth
 | `src/server/files.ts`                | Private documents and five-minute signed links                                        |
 | `src/lib/offline.ts`, `public/sw.js` | IndexedDB cache, delivery queue, push                                                 |
 | `src/server/story.ts`                | 9:16 story cards and link previews                                                    |
+| `src/app/globals.css`              | Colour tokens & design system (blood red / ink / paper) — see `DESIGN_SYSTEM.md`       |
 
 ## Data sources
 

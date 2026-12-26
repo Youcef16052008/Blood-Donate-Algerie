@@ -109,7 +109,7 @@ test("public pages, manifest and story cards work in production mode", async () 
 
   const manifest = await (await fetch(`${BASE}/fr/manifest.webmanifest`)).json();
   assert.equal(manifest.display, "standalone");
-  assert.equal(manifest.theme_color, "#C93756");
+  assert.equal(manifest.theme_color, "#C8102E");
   assert.equal(manifest.icons.length, 3);
 
   const story = await fetch(`${BASE}/api/story/site/home?l=ar&format=og`);
