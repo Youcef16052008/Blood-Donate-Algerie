@@ -25,9 +25,9 @@ const FACE: Record<Face, string> = {
   display: 'font-family="Alexandria" font-weight="700"',
   text: 'font-family="IBM Plex Sans Arabic" font-weight="600"',
 };
-const CRIMSON = "#C93756";
-const TEAL = "#0F766E";
-const TEAL_DEEP = "#0B4F4A";
+const CRIMSON = "#C8102E";
+const TEAL = "#6E0E1E";
+const TEAL_DEEP = "#38060F";
 const DEEP = TEAL_DEEP;
 const BODY = "M10 6h28a8 8 0 0 1 8 8v28a12 12 0 0 1-12 12H14A12 12 0 0 1 2 42V14a8 8 0 0 1 8-8Z";
 const GLYPH =
