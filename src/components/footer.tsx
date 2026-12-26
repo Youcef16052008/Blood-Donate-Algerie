@@ -19,6 +19,7 @@ const copy = {
       clubs: "ترتيب النوادي",
       privacy: "الخصوصية وحقوقك",
     },
+    signIn: "دخول",
     sources:
       "بيانات المستشفيات من مساهمي OpenStreetMap (رخصة ODbL). ترقيم الولايات وفق المرسوم الرئاسي 26-206. مواعيد التبرّع وفق الوكالة الوطنية للدم. الطبيب في المركز هو من يقرّر أهلية كل متبرّع.",
   },
@@ -39,6 +40,7 @@ const copy = {
       clubs: "Classement des clubs",
       privacy: "Vie privée et droits",
     },
+    signIn: "Connexion",
     sources:
       "Données hospitalières : contributeurs OpenStreetMap (licence ODbL). Numérotation des wilayas : décret présidentiel 26-206. Intervalles de don : Agence nationale du sang. Le médecin du centre décide de l'aptitude de chaque donneur.",
   },
@@ -59,12 +61,13 @@ const copy = {
       clubs: "Club leaderboard",
       privacy: "Privacy and rights",
     },
+    signIn: "Sign in",
     sources:
       "Hospital data: OpenStreetMap contributors (ODbL licence). Wilaya numbering: presidential decree 26-206. Donation intervals: National Blood Agency. The centre's doctor decides each donor's eligibility.",
   }
 };
 
-export function Footer({ locale }: { locale: Locale }) {
+export function Footer({ locale, signedIn }: { locale: Locale; signedIn: boolean }) {
   const t = copy[locale];
   const columns: [string, [string, string][]][] = [
     [
@@ -84,7 +87,15 @@ export function Footer({ locale }: { locale: Locale }) {
         ["/clubs", t.links.clubs],
       ],
     ],
-    [t.about, [["/privacy", t.links.privacy]]],
+    [
+      t.about,
+      signedIn
+        ? [["/privacy", t.links.privacy]]
+        : [
+            ["/privacy", t.links.privacy],
+            ["/login", t.signIn],
+          ],
+    ],
   ];
   return (
     <footer className="mt-20 bg-ink text-white lg:mt-28">

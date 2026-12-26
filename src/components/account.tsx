@@ -1,6 +1,6 @@
 "use client";
 
-import { Pencil, Settings } from "lucide-react";
+import { Bell, Pencil, Settings } from "lucide-react";
 import Link from "next/link";
 import { common } from "@/i18n/common";
 import { COOLDOWN_DAYS, patientsFor, showType } from "@/lib/blood";
@@ -16,6 +16,7 @@ const copy = {
     noType: "لم تحدّد زمرة دمك",
     edit: "عدّل حسابي",
     settings: "الإعدادات",
+    alerts: "التنبيهات",
     ready: "أنت جاهز للتبرّع",
     readyBody: "دمك يناسب مرضى زمرهم:",
     rest: (n: number) => `ترتاح ${n} يومًا بعد`,
@@ -30,6 +31,7 @@ const copy = {
     noType: "Groupe sanguin non renseigné",
     edit: "Modifier mon compte",
     settings: "Paramètres",
+    alerts: "Alertes",
     ready: "Vous pouvez donner",
     readyBody: "Votre sang convient aux patients :",
     rest: (n: number) => `Encore ${n} jours de repos`,
@@ -44,6 +46,7 @@ const copy = {
     noType: "Blood type not set",
     edit: "Edit my account",
     settings: "Settings",
+    alerts: "Alerts",
     ready: "You can donate",
     readyBody: "Your blood matches patients:",
     rest: (n: number) => `${n} more days of rest`,
@@ -118,18 +121,29 @@ export function Account({ me, current, cases, drives }: { me: Viewer; current: C
             </div>
           )}
         </section>
-        {viewer?.hasDesk && (
-          <div className="grid gap-2.5 sm:hidden">
-            <Link href={`/${locale}/desk`} className="btn btn-teal">
-              {t.desk}
-            </Link>
-            {me.role === "super_admin" && (
-              <Link href={`/${locale}/admin`} className="btn btn-soft">
-                {t.admin}
-              </Link>
+        <div className="grid gap-2.5">
+          <Link href={`/${locale}/alerts`} className="btn btn-line relative">
+            <Bell className="size-5" aria-hidden="true" />
+            {t.alerts}
+            {me.unread > 0 && (
+              <span className="num absolute end-3 top-1/2 min-w-5 -translate-y-1/2 rounded-full bg-crimson px-1 text-center text-[11px] font-bold leading-5 text-white">
+                {me.unread > 99 ? "99+" : me.unread}
+              </span>
             )}
-          </div>
-        )}
+          </Link>
+          {viewer?.hasDesk && (
+            <>
+              <Link href={`/${locale}/desk`} className="btn btn-teal">
+                {t.desk}
+              </Link>
+              {me.role === "super_admin" && (
+                <Link href={`/${locale}/admin`} className="btn btn-soft">
+                  {t.admin}
+                </Link>
+              )}
+            </>
+          )}
+        </div>
       </div>
 
       <div className="grid content-start gap-12">
