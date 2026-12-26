@@ -76,13 +76,13 @@ export default async function DrivesPage({ params, searchParams }: Props) {
       </div>
       <aside className="lg:pt-6">
         <Image
-          src="/art/drive.webp"
+          src="/images/drive-algiers.jpg"
           alt={t.alt}
           width={1500}
           height={992}
           priority
           sizes="(min-width: 1024px) 460px, 92vw"
-          className="w-full"
+          className="w-full rounded-[1.75rem] shadow-card ring-1 ring-black/5"
         />
         <h2 className="mt-7 text-2xl">{t.host}</h2>
         <p className="mt-2 text-ink-2">{t.hostBody}</p>

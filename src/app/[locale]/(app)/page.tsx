@@ -404,12 +404,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
           <div className="min-w-0">
             <Image
-              src="/art/drive.webp"
+              src="/images/drive-algiers.jpg"
               alt={t.drivesAlt}
               width={1500}
               height={992}
               sizes="(min-width: 1024px) 480px, 92vw"
-              className="w-full"
+              className="w-full rounded-[1.75rem] shadow-card ring-1 ring-black/5"
             />
             <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6">
               <h2 className="text-xl">
