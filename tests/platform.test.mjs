@@ -435,9 +435,16 @@ test("settings have their own page, separate from the account page", async () =>
   assert.doesNotMatch(me.data, /Télécharger mes données/);
   assert.match(me.data, /\/fr\/settings/);
 
-  // The Paramètres button is no longer in the global header: the signed-in
-  // home page does not link to /settings anywhere.
+  // The top bar shows only the logo and the site name: no Paramètres, no
+  // language switch, no theme button, no alerts bell on the signed-in home.
   const home = await donor.get("/fr");
   assert.equal(home.status, 200);
   assert.doesNotMatch(home.data, /href="\/fr\/settings"/);
+  assert.doesNotMatch(home.data, /hrefLang=/);
+  assert.doesNotMatch(home.data, /Changer le thème/);
+  assert.doesNotMatch(home.data, /href="\/fr\/alerts"/);
+  assert.match(home.data, /Hayat/);
+
+  // The inbox moved to Mon compte, where the alerts button now lives.
+  assert.match(me.data, /href="\/fr\/alerts"/);
 });

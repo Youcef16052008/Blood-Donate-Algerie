@@ -122,7 +122,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <main id="content" className="flex-1">
             {children}
           </main>
-          <Footer locale={locale} />
+          <Footer locale={locale} signedIn={Boolean(viewer)} />
           <TabBar />
         </Providers>
       </body>
