@@ -1,7 +1,7 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
-const databaseUrl = process.env.DATABASE_URL;
+const databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
 
 const globalForDb = globalThis as typeof globalThis & {
   __arenaNextJsPostgresqlPool?: Pool;
@@ -16,10 +16,10 @@ const hasSslMode = /[?&]sslmode=/i.test(databaseUrl ?? "");
  */
 const unavailablePool = {
   connect: async () => {
-    throw new Error("DATABASE_URL is required");
+    throw new Error("DATABASE_URL (or POSTGRES_URL) is required");
   },
   query: async () => {
-    throw new Error("DATABASE_URL is required");
+    throw new Error("DATABASE_URL (or POSTGRES_URL) is required");
   },
   end: async () => {},
 } as unknown as Pool;
